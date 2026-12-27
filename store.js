@@ -21,6 +21,7 @@ const text = k => (JSON.parse($("#str").textContent))[k];
 const fill = (k, n) => text(k).replace("{n}", digits(n));
 let rates = {}, live = false;                 // live = the Worker answered in this visit
 const mine = obj(disk("votes")), want = {}, busy = new Set(), trouble = {};
+if (mine.nimkat) { mine["better-adobe-connect"] ??= mine.nimkat; delete mine.nimkat; disk("votes", mine); }    // the old id of this app
 const own = obj((() => { try { return JSON.parse(store("own")); } catch { return null; } })());   // fresh answers to own votes; the list is up to a minute old
 const good = r => Array.isArray(r) && Number.isInteger(r[0]) && Number.isInteger(r[1]) && r[0] > 0 && r[1] >= r[0] && r[1] <= 5 * r[0];
 for (const id in mine) if (![1, 2, 3, 4, 5].includes(mine[id])) delete mine[id];
@@ -430,6 +431,7 @@ D.addEventListener("click", e => {
   if (x.matches("[data-shot]")) { if (typeof HTMLDialogElement === "function") { e.preventDefault(); openView(x); } return; }
   e.preventDefault();
   if (x.matches("[data-home]")) return goHome(x);
+  if (x.matches("[data-lang]")) try { localStorage.setItem("lang", x.lang); } catch {}
   go(x.href, x.matches("[data-lang]") ? {y: Math.round(scrollY)} : {});
 });
 for (const type of ["pointerover", "touchstart", "focusin"]) D.addEventListener(type, e => {

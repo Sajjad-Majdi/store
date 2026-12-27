@@ -207,6 +207,27 @@
    "page": "https://sajjad-majdi.github.io/store/lumen-keep/"
   },
   {
+   "id": "better-adobe-connect",
+   "platform": "android",
+   "name": "Better Adobe Connect",
+   "version": "1.9.1",
+   "date": "2026-12-27",
+   "bytes": 368595,
+   "sha256": "e63c6b06add11c66f692ff6fdd40315272ddad4095717863428206def6ab1662",
+   "news": {
+    "fa": [
+     "خبر نسخه‌ی تازه و به‌روزرسانی از داخل برنامه",
+     "صفحه‌ی درباره‌ی برنامه"
+    ],
+    "en": [
+     "News of a newer version and updating inside the app",
+     "An about page"
+    ]
+   },
+   "get": "https://sajjad-store.ource--ode.workers.dev/get/better-adobe-connect",
+   "page": "https://sajjad-majdi.github.io/store/better-adobe-connect/"
+  },
+  {
    "id": "nimkat",
    "platform": "android",
    "name": "Better Adobe Connect",
@@ -224,8 +245,8 @@
      "An about page"
     ]
    },
-   "get": "https://sajjad-store.ource--ode.workers.dev/get/nimkat",
-   "page": "https://sajjad-majdi.github.io/store/nimkat/"
+   "get": "https://sajjad-store.ource--ode.workers.dev/get/better-adobe-connect",
+   "page": "https://sajjad-majdi.github.io/store/better-adobe-connect/"
   },
   {
    "id": "facet-files",
