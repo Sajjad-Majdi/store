@@ -41,11 +41,15 @@
   "squish-windows": "https://sajjad-store.ource--ode.workers.dev/get/Squish_1.1.0_x64-setup.exe",
   "goya": "https://sajjad-store.ource--ode.workers.dev/get/Goya-0.1.3-setup.exe",
   "lumen-keep": "https://sajjad-majdi.ource--ode.workers.dev/dl/LumenKeep-1.8.1.apk",
+  "better-adobe-connect": "https://sajjad-store.ource--ode.workers.dev/get/Better-Adobe-Connect-1.9.1.apk",
   "nimkat": "https://sajjad-store.ource--ode.workers.dev/get/Better-Adobe-Connect-1.9.1.apk",
   "facet-files": "https://sajjad-majdi.ource--ode.workers.dev/dl/Facet-Files-1.1.apk",
   "squish-android": "https://sajjad-majdi.ource--ode.workers.dev/dl/Squish-1.0.4.apk",
   "phoneclaw": "https://sajjad-store.ource--ode.workers.dev/get/PhoneClaw-1.0.4.apk",
   "nevis": "https://sajjad-store.ource--ode.workers.dev/get/Nevis-1.0.0-android-arm64-v8a.apk",
   "analyzer": "https://sajjad-store.ource--ode.workers.dev/get/Analyzer-1.0.0.apk"
+ },
+ "alias": {
+  "nimkat": "better-adobe-connect"
  }
 }

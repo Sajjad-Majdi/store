@@ -25,7 +25,8 @@ def worker_files(data):
     """The fixed lists of the Worker: files it streams, and the newest file of every app for /get/<id>."""
     out = {
         'files': {a['file']: {'from': a['github'], 'bytes': a['bytes'], 'sha256': a['sha256']} for a in data['apps'] if a['url'].startswith(GET)},
-        'newest': {a['id']: a['url'] for a in data['apps'] if not a.get('hidden')},
+        'newest': {k: a['url'] for a in data['apps'] if not a.get('hidden') for k in (a['id'], a.get('alias')) if k},
+        'alias': {a['alias']: a['id'] for a in data['apps'] if a.get('alias')},
     }
     (ROOT / 'worker' / 'files.json').write_text(json.dumps(out, indent=1) + '\n', 'utf-8', newline='\n')
 

@@ -112,6 +112,20 @@ def box(a, r, extra=""):
             f'<img src="{r}{esc(a["icon"])}" alt="" width="96" height="96" decoding="async">{extra}</span></span>')
 
 
+def to_english(r, path):
+    """A Persian page sends a visitor on to the same page in English, unless they read Persian, are in Iran or Afghanistan, or chose Persian here."""
+    js = r"""(function(n){var c,z;try{c=localStorage.getItem("lang")}catch(e){}if(!c){try{z=Intl.DateTimeFormat().resolvedOptions().timeZone}catch(e){}
+c=/^(Asia\/(Tehran|Kabul)|Iran)$/.test(z)||(n.languages||[n.language]).some(function(l){return/^(fa|prs)/i.test(l)})||/bot|crawl|spider|preview|facebookexternal|whatsapp/i.test(n.userAgent)?"fa":"en"}
+if(c==="en")location.replace("TO"+location.search+location.hash)})(navigator)"""
+    return "<script>" + js.replace("TO", f"{r}en/{path}") + "</script>\n"
+
+
+def moved(to):
+    """The page of an old address."""
+    return (f'<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>{NAME}</title><meta name="robots" content="noindex"><script>location.replace("../{to}/"+location.search+location.hash)</script>'
+            f'<noscript><meta http-equiv="refresh" content="0;url=../{to}/"></noscript></head><body></body></html>\n')
+
+
 def head(lang, r, title, desc, path, image):
     alt = {"fa": BASE + path, "en": BASE + "en/" + path}
     return f'''<!DOCTYPE html>
@@ -119,7 +133,7 @@ def head(lang, r, title, desc, path, image):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>(function(d,n){{var t;try{{t=localStorage.getItem("theme")}}catch(e){{}}d.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";d.classList.add("js","first");var u=n.userAgent;d.dataset.own=/Android/i.test(u)?"android":/Windows/i.test(u)?"windows":"none";d.dataset.lead=/Android|iPhone|iPad|Mobile/i.test(u)||(/Mac/.test(u)&&n.maxTouchPoints>1)?"android":"windows";window.API=/\\.github\\.io$/.test(location.hostname)?"{WORKER}":"";window.rated=fetch(API+"/ratings").then(function(r){{return r.ok?r.json():null}}).catch(function(){{return null}});try{{if({"true" if not path else "false"}&&!localStorage.getItem("rates")){{d.classList.add("wait");setTimeout(function(){{d.classList.remove("wait")}},700)}}}}catch(e){{}}}})(document.documentElement,navigator)</script>
+{to_english(r, path) if lang == "fa" else ""}<script>(function(d,n){{var t;try{{t=localStorage.getItem("theme")}}catch(e){{}}d.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";d.classList.add("js","first");var u=n.userAgent;d.dataset.own=/Android/i.test(u)?"android":/Windows/i.test(u)?"windows":"none";d.dataset.lead=/Android|iPhone|iPad|Mobile/i.test(u)||(/Mac/.test(u)&&n.maxTouchPoints>1)?"android":"windows";window.API=/\\.github\\.io$/.test(location.hostname)?"{WORKER}":"";window.rated=fetch(API+"/ratings").then(function(r){{return r.ok?r.json():null}}).catch(function(){{return null}});try{{if({"true" if not path else "false"}&&!localStorage.getItem("rates")){{d.classList.add("wait");setTimeout(function(){{d.classList.remove("wait")}},700)}}}}catch(e){{}}}})(document.documentElement,navigator)</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="color-scheme" content="light dark">
@@ -294,8 +308,8 @@ def lost_page():
 
 
 def feed():
-    apps = [{"id": a["id"], "platform": a["platform"], "name": a["name"]["en"], "version": a["version"], "date": a["date"],
-             "bytes": a["bytes"], "sha256": a["sha256"], "news": a["news"], "get": STORE + a["id"], "page": f'{BASE}{a["id"]}/'} for a in APPS]
+    apps = [{"id": k, "platform": a["platform"], "name": a["name"]["en"], "version": a["version"], "date": a["date"],
+             "bytes": a["bytes"], "sha256": a["sha256"], "news": a["news"], "get": STORE + a["id"], "page": f'{BASE}{a["id"]}/'} for a in APPS for k in (a["id"], a.get("alias")) if k]    # the old id too: published apps ask with it
     return json.dumps({"store": 1, "apps": apps}, ensure_ascii=False, indent=1)
 
 
@@ -305,6 +319,8 @@ def main():
         want[pre + "index.html"] = home_page(lang).encode("utf-8")
         for a in APPS:
             want[f'{pre}{a["id"]}/index.html'] = app_page(a, lang).encode("utf-8")
+            if a.get("alias"):
+                want[f'{pre}{a["alias"]}/index.html'] = moved(a["id"]).encode("utf-8")
     for f in ("store.css", "store.js", "favicon.svg", "vazirmatn.woff2", "og.jpg"):
         if (SRC / f).exists():
             want[f] = (SRC / f).read_bytes()

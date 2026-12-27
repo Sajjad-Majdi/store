@@ -1,7 +1,7 @@
 // Star ratings. GET /ratings gives { app: [votes, sum of stars] }, POST /rate { app, stars 0..5, device } sets, changes or (0) takes back one vote.
 // Kept: one row per app and device (a hash, other for every app) and a counter per network, app and day under a hash whose random salt
 // is thrown away with the day. No address, no name, no cookie.
-import { newest } from './files.json';
+import { alias, newest } from './files.json';
 
 const PAGES = 'https://sajjad-majdi.github.io';
 const PER_DAY = 15;      // writes from one network for one app in one day
@@ -28,6 +28,7 @@ export async function ratings(request, env) {
     if (!v || typeof v.app !== 'string' || !Object.hasOwn(newest, v.app)) return say(400, { error: 'app' });
     if (!Number.isInteger(v.stars) || v.stars < 0 || v.stars > 5) return say(400, { error: 'stars' });
     if (typeof v.device !== 'string' || !/^[0-9a-f]{32}$/.test(v.device)) return say(400, { error: 'device' });
+    v.app = alias[v.app] ?? v.app;    // an old id of the same app
     const r = await rate(env.VOTES, v, request.headers.get('cf-connecting-ip') ?? '');
     if (!r) return say(429, { error: 'limit' });
     held = null;

@@ -430,6 +430,7 @@ D.addEventListener("click", e => {
   if (x.matches("[data-shot]")) { if (typeof HTMLDialogElement === "function") { e.preventDefault(); openView(x); } return; }
   e.preventDefault();
   if (x.matches("[data-home]")) return goHome(x);
+  if (x.matches("[data-lang]")) try { localStorage.setItem("lang", x.lang); } catch {}
   go(x.href, x.matches("[data-lang]") ? {y: Math.round(scrollY)} : {});
 });
 for (const type of ["pointerover", "touchstart", "focusin"]) D.addEventListener(type, e => {

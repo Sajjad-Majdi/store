@@ -879,7 +879,8 @@
    "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/lumen-keep-v1.8.1/LumenKeep-1.8.1.apk"
   },
   {
-   "id": "nimkat",
+   "id": "better-adobe-connect",
+   "alias": "nimkat",
    "platform": "android",
    "group": "work",
    "name": {
