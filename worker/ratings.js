@@ -28,7 +28,7 @@ export async function ratings(request, env) {
     if (!v || typeof v.app !== 'string' || !Object.hasOwn(newest, v.app)) return say(400, { error: 'app' });
     if (!Number.isInteger(v.stars) || v.stars < 0 || v.stars > 5) return say(400, { error: 'stars' });
     if (typeof v.device !== 'string' || !/^[0-9a-f]{32}$/.test(v.device)) return say(400, { error: 'device' });
-    v.app = alias[v.app] ?? v.app;    // an old id of the same app
+    v.app = alias[v.app] ?? v.app;    // votes come in under the old id too
     const r = await rate(env.VOTES, v, request.headers.get('cf-connecting-ip') ?? '');
     if (!r) return say(429, { error: 'limit' });
     held = null;
@@ -55,13 +55,16 @@ async function all(db) {
   return Object.fromEntries(results.filter((r) => Object.hasOwn(newest, r.app)).map((r) => [r.app, [r.n, r.s]]));
 }
 
+// The id an app started with: its votes are hashed with it, so that nobody can vote a second time under the new one.
+const first = (app) => Object.keys(alias).find((old) => alias[old] === app) ?? app;
+
 async function rate(db, { app, stars, device }, address, day = new Date().toISOString().slice(0, 10)) {
   const salted = await db.batch([
     db.prepare('INSERT OR IGNORE INTO salts (day, salt) VALUES (?, ?)').bind(day, hex(crypto.getRandomValues(new Uint8Array(32)))),
     db.prepare('SELECT salt FROM salts WHERE day = ?').bind(day)
   ]);
   const net = network(address);
-  const who = await hash(`${salted[1].results[0].salt}|${net}|${app}`), key = await hash(`${app}|${device}`);
+  const who = await hash(`${salted[1].results[0].salt}|${net}|${app}`), key = await hash(`${first(app)}|${device}`);
   // One batch is one transaction: the counter and the vote that depends on it can not be torn apart.
   const open = '(SELECT n FROM writes WHERE day = ? AND who = ?) <= ?';
   const done = await db.batch([
