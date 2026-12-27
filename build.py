@@ -227,6 +227,7 @@ def app_page(a, lang):
     twin = BY_ID.get(a.get("twin") or "")
     twin_link = f'<a class="btn2" href="../{twin["id"]}/" data-f>{svg(twin["platform"], twin["platform"])}<span>{t("twin_" + twin["platform"])}</span></a>' if twin else ""
     note = f'<p class="note" data-f>{svg("info")}<span>{L(a["note"][lang])}</span></p>' if a.get("note") else ""
+    own = f'<p class="keep own" data-f>{svg("info")}<span>{L(a["own"][lang])}</span></p>\n' if a.get("own") else ""  # whose app it is not, right under the button
     keep = f'<p class="keep" data-f>{svg("check")}<span>{t("keep")}</span></p>\n' if a.get("upgrade") else ""
     steps = "".join(f"<li>{esc(x)}</li>" for x in STR["help_" + s][lang])
     shots = ""
@@ -260,7 +261,7 @@ def app_page(a, lang):
 <p class="only {s}" data-f>{svg(s, s)}<span>{t("only_" + s)}</span></p>
 <a class="get" data-f href="{esc(a["url"])}" download rel="noopener" data-get><span class="ico">{svg("down")}{svg("check")}</span><span class="roll"><span class="a">{t("dl_" + s)}</span><span class="b" aria-hidden="true">{t("started")}</span></span><b>{size(a["bytes"], lang)}</b></a>
 <span class="sr" role="status" aria-live="polite" data-said></span>
-{keep}{rate}{twin_link}<details class="help" data-f><summary>{t("help")}{svg("chev")}</summary><ol>{steps}</ol></details>
+{own}{keep}{rate}{twin_link}<details class="help" data-f><summary>{t("help")}{svg("chev")}</summary><ol>{steps}</ol></details>
 </div>
 </div>
 {shots}

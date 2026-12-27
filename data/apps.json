@@ -883,8 +883,8 @@
    "platform": "android",
    "group": "work",
    "name": {
-    "fa": "نیمکت برای ادوب کانکت",
-    "en": "Nimkat for Adobe Connect"
+    "fa": "Better Adobe Connect",
+    "en": "Better Adobe Connect"
    },
    "line": {
     "fa": "کلاس‌های ادوب کانکت با ظاهری ساده و مناسب گوشی",
@@ -896,19 +896,19 @@
      "جلسه‌های ضبط‌شده با سرعت نیم تا سه برابر پخش می‌شوند",
      "ده دقیقه پیش از کلاس یادآوری می‌کند اگر آن را روشن کنید",
      "نام و رمز ورود فقط با خواست شما و رمزشده روی همین گوشی می‌ماند",
-     "گزارش مشکل فقط با لمس شما فرستاده می‌شود و نام و رمز و لینک کلاس در آن نیست",
-     "این برنامه مستقل است و ساخته‌ی شرکت ادوب نیست"
+     "گزارش مشکل فقط با لمس شما فرستاده می‌شود و نام و رمز و لینک کلاس در آن نیست"
     ],
     "en": [
      "Paste the link of a class and see board, chat and people in order on the phone",
      "Recorded sessions play at half to three times the speed",
      "It reminds you ten minutes before a class if you switch that on",
      "Name and password stay encrypted on this phone and only if you want it",
-     "A problem report goes out only by your tap and holds no names, passwords or class links",
-     "This app is independent and not made by Adobe"
+     "A problem report goes out only by your tap and holds no names, passwords or class links"
     ]
    },
    "words": [
+    "better adobe connect",
+    "better",
     "nimkat",
     "adobe connect",
     "adobe",
@@ -933,20 +933,18 @@
     "fa": "اندروید ۸ یا بالاتر",
     "en": "Android 8 or newer"
    },
-   "version": "1.9.0",
+   "version": "1.9.1",
    "date": "2026-12-27",
-   "bytes": 364023,
-   "sha256": "ca6b9ca436728499a87583f4d173286dc7f1448a00ce1e3d39b1375d3f578663",
-   "file": "Nimkat-1.9.0.apk",
-   "url": "https://sajjad-store.ource--ode.workers.dev/get/Nimkat-1.9.0.apk",
+   "bytes": 368595,
+   "sha256": "e63c6b06add11c66f692ff6fdd40315272ddad4095717863428206def6ab1662",
+   "file": "Better-Adobe-Connect-1.9.1.apk",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/Better-Adobe-Connect-1.9.1.apk",
    "news": {
     "fa": [
-     "نام و آیکون تازه",
      "خبر نسخه‌ی تازه و به‌روزرسانی از داخل برنامه",
      "صفحه‌ی درباره‌ی برنامه"
     ],
     "en": [
-     "New name and icon",
      "News of a newer version and updating inside the app",
      "An about page"
     ]
@@ -957,7 +955,7 @@
    },
    "icon": "icons/nimkat.webp",
    "colors": [
-    "#23936a",
+    "#0b4a3b",
     "#ffb24a"
    ],
    "shots": [
@@ -1010,7 +1008,11 @@
    "code": null,
    "twin": null,
    "upgrade": true,
-   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nimkat-v1.9.0/Nimkat-1.9.0.apk"
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/better-adobe-connect-v1.9.1/Better-Adobe-Connect-1.9.1.apk",
+   "own": {
+    "fa": "این برنامه مستقل است و ساخته‌ی شرکت ادوب نیست",
+    "en": "This app is independent and not made by Adobe"
+   }
   },
   {
    "id": "facet-files",
