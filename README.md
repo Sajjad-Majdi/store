@@ -20,3 +20,7 @@ bash publish.sh
 ```
 
 `update.py` reads size and SHA-256 from the installer. `check.py` asks every download link with HEAD and compares name and size with the data.
+
+## Stars
+
+`worker/ratings.js` keeps one vote per app and device in a small D1 database (`worker/schema.sql`): `GET /ratings`, `POST /rate`. No account, no cookie, no address is stored.

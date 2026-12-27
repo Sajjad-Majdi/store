@@ -10,7 +10,8 @@ SRC, OUT = ROOT / "src", ROOT / "site"
 DATA = json.loads((ROOT / "data/apps.json").read_text("utf-8"))
 STR = json.loads((SRC / "strings.json").read_text("utf-8"))
 APPS = [a for a in DATA["apps"] if not a.get("hidden")]
-STORE = "https://sajjad-store.ource--ode.workers.dev/get/"
+WORKER = "https://sajjad-store.ource--ode.workers.dev"
+STORE = WORKER + "/get/"
 BY_ID = {a["id"]: a for a in APPS}
 GROUPS = [g for g in DATA["groups"] if any(a["group"] == g["id"] for a in APPS)]
 VER = hashlib.sha256((SRC / "store.css").read_bytes() + (SRC / "store.js").read_bytes()).hexdigest()[:8]
@@ -85,6 +86,7 @@ ICON = {
     "clock": '<path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5M12 8v4.4l3 1.8"/>',
     "chev": '<path d="m6 9 6 6 6-6"/>',
     "code": '<path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/>',
+    "star": '<path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/>',
     "theme": '<g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="moon" d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/>',
     "android": '<path d="M4 17a8 8 0 0 1 16 0zM7 6.2 8.8 9.6M17 6.2l-1.8 3.4M9 13.6v.1M15 13.6v.1"/>',
     "windows": '<path d="M4 6.4 10.6 5.4v6H4zM13.4 5 20 4v7.4h-6.6zM4 12.9h6.6v6L4 17.9zM13.4 12.9H20V20l-6.6-1z"/>',
@@ -102,13 +104,13 @@ def bdi(s):
     return f"<bdi>{esc(s)}</bdi>"
 
 
-def box(a, r):
+def box(a, r, extra=""):
     c1, c2 = (a["colors"] + a["colors"])[:2]
     g = [g["id"] for g in DATA["groups"]].index(a["group"]) % 5
     chrome = "<i></i><i></i><i></i>" if a["platform"] == "windows" else "<i></i>"
     return (f'<span class="box {a["platform"]} p{g}" style="--c1:{c1};--c2:{c2};--c3:{shade(c1, -.42)};--c4:{shade(c1, .22)}">'
             f'<span class="side"></span><span class="front"><span class="chrome">{chrome}</span>'
-            f'<img src="{r}{esc(a["icon"])}" alt="" width="96" height="96" decoding="async"></span></span>')
+            f'<img src="{r}{esc(a["icon"])}" alt="" width="96" height="96" decoding="async">{extra}</span></span>')
 
 
 def head(lang, r, title, desc, path, image):
@@ -118,7 +120,7 @@ def head(lang, r, title, desc, path, image):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<script>(function(d,n){{var t;try{{t=localStorage.getItem("theme")}}catch(e){{}}d.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";d.classList.add("js","first");var u=n.userAgent;d.dataset.own=/Android/i.test(u)?"android":/Windows/i.test(u)?"windows":"none";d.dataset.lead=/Android|iPhone|iPad|Mobile/i.test(u)||(/Mac/.test(u)&&n.maxTouchPoints>1)?"android":"windows"}})(document.documentElement,navigator)</script>
+<script>(function(d,n){{var t;try{{t=localStorage.getItem("theme")}}catch(e){{}}d.dataset.theme=t==="dark"||t==="light"?t:matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light";d.classList.add("js","first");var u=n.userAgent;d.dataset.own=/Android/i.test(u)?"android":/Windows/i.test(u)?"windows":"none";d.dataset.lead=/Android|iPhone|iPad|Mobile/i.test(u)||(/Mac/.test(u)&&n.maxTouchPoints>1)?"android":"windows";window.API=/\\.github\\.io$/.test(location.hostname)?"{WORKER}":"";window.rated=fetch(API+"/ratings").then(function(r){{return r.ok?r.json():null}}).catch(function(){{return null}});try{{if({"true" if not path else "false"}&&!localStorage.getItem("rates")){{d.classList.add("wait");setTimeout(function(){{d.classList.remove("wait")}},700)}}}}catch(e){{}}}})(document.documentElement,navigator)</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="color-scheme" content="light dark">
@@ -160,10 +162,11 @@ def awning(lang, r, home, other, is_home):
 
 
 def card(a, lang, r, n):
+    sticker = f'<span class="sticker" aria-hidden="true" hidden>{svg("star")}<b></b></span>'
     return (f'<li class="card" data-id="{a["id"]}" data-g="{a["group"]}" data-s="{a["platform"]}" data-d="{a["date"]}" style="--n:{n}"><a href="{a["id"]}/">'
-            f'<span class="stage">{box(a, r)}</span><span class="label"><strong>{bdi(loc(a["name"][lang], lang))}</strong>'
+            f'<span class="stage">{box(a, r, sticker)}</span><span class="label"><strong>{bdi(loc(a["name"][lang], lang))}</strong>'
             f'<span class="line">{esc(loc(a["line"][lang], lang))}</span><time class="when" datetime="{a["date"]}">{date(a["date"], lang)}</time>'
-            f'<span class="tag">{svg(a["platform"], a["platform"])}<span>{esc(STR[a["platform"]][lang])}</span><b>{size(a["bytes"], lang)}</b></span></span></a></li>')
+            f'<span class="tag">{svg(a["platform"], a["platform"])}<span>{esc(STR[a["platform"]][lang])}</span><b>{size(a["bytes"], lang)}</b></span><span class="sr rated"></span></span></a></li>')
 
 
 def home_page(lang):
@@ -183,7 +186,7 @@ def home_page(lang):
               "l": [a["line"]["fa"], a["line"]["en"]] + [g["name"][x] for g in DATA["groups"] if g["id"] == a["group"] for x in ("fa", "en")],
               "a": a["about"]["fa"] + a["about"]["en"]} for a in APPS]
     ix = json.dumps(index, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    st = json.dumps({k: STR[k][lang] for k in ("count_one", "count_many", "none")}, ensure_ascii=False).replace("<", "\\u003c")
+    st = json.dumps({k: STR[k][lang] for k in ("count_one", "count_many", "none", "rated")}, ensure_ascii=False).replace("<", "\\u003c")
     return head(lang, r, f'{NAME} | {STR["home_desc"][lang]}', STR["home_desc"][lang], "", "og.jpg") + f'''<body class="home">
 {awning(lang, r, "./", "en/" if lang == "fa" else "../", True)}<main>
 <div class="counter">
@@ -232,6 +235,13 @@ def app_page(a, lang):
         kind = "tall" if a["shots"][0]["h"] > a["shots"][0]["w"] else "wide"
         shots = f'''<section class="shots {kind}" data-f aria-labelledby="h-shots"><div class="shothead"><h2 id="h-shots">{t("shots")}</h2><span class="nav" hidden><button type="button" class="round" data-step="-1" aria-label="{t("prev")}">{svg("prev", "flip")}</button><button type="button" class="round" data-step="1" aria-label="{t("next")}">{svg("next", "flip")}</button></span></div>
 <ul class="strip" tabindex="0" aria-labelledby="h-shots">{items}</ul></section>'''
+    stars = "".join(f'<label style="--i:{n}"><input type="radio" name="stars" value="{n}" class="sr">{svg("star", "bg")}{svg("star", "fg")}<span class="sr">{esc(STR["star_one"][lang] if n == 1 else loc(STR["star_many"][lang].replace("{n}", str(n)), lang))}</span></label>' for n in range(1, 6))
+    rate = f'''<fieldset class="rate" data-f hidden><legend class="sr">{t("rate")}</legend>
+<p class="ratehead"><span class="ask" aria-hidden="true">{t("rate")}</span><span class="avg" hidden>{svg("star")}<b></b><span class="count"></span><span class="sr rated"></span></span></p>
+<div class="stars">{stars}</div>
+<p class="mineline" hidden><span class="t" role="status"></span><button type="button" class="undo" data-unrate>{t("undo")}</button></p></fieldset>
+'''
+    st = json.dumps({k: STR[k][lang] for k in ("star_one", "star_many", "votes_one", "votes_many", "rated", "your_rate", "undo", "rate_fail", "rate_limit", "retry")}, ensure_ascii=False).replace("<", "\\u003c")
     about = "".join(f"<p>{L(x)}</p>" for x in a["about"][lang])
     news = "".join(f"<li>{L(x)}</li>" for x in a["news"][lang])
     news_html = f'<section class="news"><h2>{esc(STR["news"][lang].replace("{v}", ver))}</h2><ul>{news}</ul></section>' if news else ""
@@ -250,7 +260,7 @@ def app_page(a, lang):
 <p class="only {s}" data-f>{svg(s, s)}<span>{t("only_" + s)}</span></p>
 <a class="get" data-f href="{esc(a["url"])}" download rel="noopener" data-get><span class="ico">{svg("down")}{svg("check")}</span><span class="roll"><span class="a">{t("dl_" + s)}</span><span class="b" aria-hidden="true">{t("started")}</span></span><b>{size(a["bytes"], lang)}</b></a>
 <span class="sr" role="status" aria-live="polite" data-said></span>
-{keep}{twin_link}<details class="help" data-f><summary>{t("help")}{svg("chev")}</summary><ol>{steps}</ol></details>
+{keep}{rate}{twin_link}<details class="help" data-f><summary>{t("help")}{svg("chev")}</summary><ol>{steps}</ol></details>
 </div>
 </div>
 {shots}
@@ -268,6 +278,7 @@ def app_page(a, lang):
 </article>
 </main>
 <dialog class="view" aria-label="{t("shots")}"><ul></ul><button type="button" class="round x" aria-label="{t("close")}">{svg("x")}</button><button type="button" class="round p" data-go="-1" aria-label="{t("prev")}">{svg("prev", "flip")}</button><button type="button" class="round n" data-go="1" aria-label="{t("next")}">{svg("next", "flip")}</button></dialog>
+<script type="application/json" id="str">{st}</script>
 </body>
 </html>
 '''
@@ -296,7 +307,7 @@ def lost_page():
 
 def feed():
     apps = [{"id": a["id"], "platform": a["platform"], "name": a["name"]["en"], "version": a["version"], "date": a["date"],
-             "bytes": a["bytes"], "sha256": a["sha256"], "get": STORE + a["id"], "page": f'{BASE}{a["id"]}/'} for a in APPS]
+             "bytes": a["bytes"], "sha256": a["sha256"], "news": a["news"], "get": STORE + a["id"], "page": f'{BASE}{a["id"]}/'} for a in APPS]
     return json.dumps({"store": 1, "apps": apps}, ensure_ascii=False, indent=1)
 
 

@@ -2,12 +2,14 @@
 // Only the names in files.json exist, each with its fixed release address. Nothing from the request goes into an address.
 // /get/<app id> always leads to the newest file of an app, so a shared link never gets old.
 import { files, newest } from './files.json';
+import { ratings } from './ratings.js';
 
 const TYPE = { apk: 'application/vnd.android.package-archive', exe: 'application/vnd.microsoft.portable-executable' };
 
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if (pathname === '/ratings' || pathname === '/rate') return ratings(request, env);
     if (!pathname.startsWith('/get/')) return env.ASSETS.fetch(request);
     const name = pathname.slice(5);
     const app = Object.hasOwn(newest, name);

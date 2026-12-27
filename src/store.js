@@ -14,6 +14,85 @@ function paint(t) {
   H.classList.add("snap"); H.dataset.theme = t; D.body.offsetWidth; H.classList.remove("snap");
 }
 
+/* ---------- stars ---------- */
+const disk = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+const obj = v => v && typeof v === "object" && !Array.isArray(v) ? v : {};
+const text = k => (JSON.parse($("#str").textContent))[k];
+const fill = (k, n) => text(k).replace("{n}", digits(n));
+let rates = {}, live = false;                 // live = the Worker answered in this visit
+const mine = obj(disk("votes")), want = {}, busy = new Set(), trouble = {};
+const own = obj((() => { try { return JSON.parse(store("own")); } catch { return null; } })());   // fresh answers to own votes; the list is up to a minute old
+const good = r => Array.isArray(r) && Number.isInteger(r[0]) && Number.isInteger(r[1]) && r[0] > 0 && r[1] >= r[0] && r[1] <= 5 * r[0];
+for (const id in mine) if (![1, 2, 3, 4, 5].includes(mine[id])) delete mine[id];
+const mean = r => { const s = (r[1] / r[0]).toFixed(1); return H.lang === "fa" ? digits(s).replace(".", "٫") : s; };
+// The order stands still during a visit: it uses the ratings known when the first shelf was drawn. A few votes count little (5 votes of 3.5 are added).
+let rank = disk("rates"), drawn = false;
+const weight = id => { const r = rank?.[id]; return good(r) ? (r[1] + 17.5) / (r[0] + 5) : 3.5; };
+function device() {
+  let d = disk("device");
+  if (!/^[0-9a-f]{32}$/.test(d)) { d = device.d ||= [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2, "0")).join(""); disk("device", d); }
+  return d;
+}
+function stickers() {
+  if (live) for (const c of $$(".card")) {
+    const r = rates[c.dataset.id], s = $(".sticker", c), on = good(r), was = s.hidden;
+    if (on) { $("b", s).textContent = mean(r); $(".rated", c).textContent = fill("rated", mean(r)); }
+    s.hidden = !on;
+    if (on && was) move(s, [{transform: "scale(0) rotate(-60deg)"}, {transform: "none"}], 420);
+  }
+}
+function starsNow(quiet) {
+  const box = $(".rate"); if (!box || !live) return;
+  const id = D.body.dataset.id, r = rates[id], v = want[id] ?? mine[id] ?? 0, bad = trouble[id];
+  const draw = () => {
+    box.hidden = false;
+    $$("label", box).forEach((l, i) => { l.classList.toggle("on", i < v); $("input", l).checked = i + 1 === v; });
+    const avg = $(".avg", box), b = $("b", avg), m = good(r) ? mean(r) : "", old = b.textContent;
+    avg.hidden = !m; b.textContent = m;
+    $(".count", avg).textContent = m && (r[0] === 1 ? text("votes_one") : fill("votes_many", r[0]));
+    $(".rated", avg).textContent = m && fill("rated", m);
+    if (!quiet && m && m !== old) move(b, [{opacity: 0, transform: "translateY(9px)"}, {opacity: 1, transform: "none"}], 300);
+    const line = $(".mineline", box), t = $(".t", line), u = $(".undo", line);
+    const word = bad ? text(bad) : v ? text("your_rate").replace("{n}", v === 1 ? text("star_one") : fill("star_many", v)) : "";
+    line.hidden = !word; line.classList.toggle("bad", !!bad); u.hidden = bad === "rate_limit";
+    u.textContent = text(bad ? "retry" : "undo");
+    if (t.textContent !== word) { t.textContent = word; if (!quiet && word) move(line, [{opacity: 0, transform: "translateY(-8px)"}, {opacity: 1, transform: "none"}], 300); }
+  };
+  if (quiet) return draw();
+  const was = box.hidden;
+  shift(draw, box);
+  if (was) move(box, [{opacity: 0, transform: "translateY(14px)"}, {opacity: 1, transform: "none"}]);
+}
+async function vote(id, v) {
+  want[id] = v; delete trouble[id];
+  starsNow();
+  if (busy.has(id)) return;                   // the running request sends the newest wish after its answer
+  busy.add(id);
+  try {
+    let sent;
+    do {
+      sent = want[id];
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 12000);
+      let r;
+      try { r = await fetch(W.API + "/rate", {method: "POST", keepalive: true, signal: stop.signal, headers: {"content-type": "text/plain"}, body: JSON.stringify({app: id, stars: sent, device: device()})}); } finally { clearTimeout(timer); }
+      if (!r.ok) throw r.status;
+      const {rating} = await r.json();
+      if (!Array.isArray(rating)) throw 0;
+      rates[id] = rating; own[id] = {t: Date.now(), r: rating}; store("own", JSON.stringify(own));
+      if (sent) mine[id] = sent; else delete mine[id];
+      const kept = obj(disk("votes"));        // another tab may have added votes since this one opened
+      if (sent) kept[id] = sent; else delete kept[id];
+      disk("votes", kept); disk("rates", rates);
+    } while (want[id] !== sent);
+    delete want[id];
+  } catch (e) {
+    trouble[id] = e === 429 ? "rate_limit" : "rate_fail";
+    if (e === 429) delete want[id];
+  }
+  busy.delete(id);
+  if (D.body.dataset.id === id) starsNow(); else stickers();
+}
+
 /* ---------- search ---------- */
 const norm = s => s.toLowerCase().normalize("NFKC")
   .replace(/[\u064b-\u065f\u0670\u0640]/g, "").replace(/[يىئ]/g, "ی").replace(/ك/g, "ک").replace(/[أإآٱ]/g, "ا").replace(/ؤ/g, "و").replace(/[ةۀ]/g, "ه")
@@ -101,7 +180,7 @@ function apply(quiet) {
   if (!quiet) for (const c of cards) if (!ok(c) && old.has(c)) ghost(c, c.getBoundingClientRect());
   const score = c => found?.get(c.dataset.id) || 0, place = c => +c.style.getPropertyValue("--n");
   const lead = H.dataset.lead, one = !!list.sort && list.sys === "all";
-  const cmp = (a, b) => (list.sort ? b.dataset.d.localeCompare(a.dataset.d) : 0) || score(b) - score(a) || (b.dataset.s === lead) - (a.dataset.s === lead) || place(a) - place(b);
+  const cmp = (a, b) => (list.sort ? b.dataset.d.localeCompare(a.dataset.d) : 0) || score(b) - score(a) || (b.dataset.s === lead) - (a.dataset.s === lead) || (list.sort ? 0 : weight(b.dataset.id) - weight(a.dataset.id)) || place(a) - place(b);
   let n = 0;
   const best = new Map();
   for (const s of secs) {
@@ -150,7 +229,7 @@ function aim(q) {
   q.dir = m ? (/[\u0590-\u08ff]/.test(m[0]) ? "rtl" : "ltr") : H.dir;
 }
 function startList() {
-  readIndex();
+  readIndex(); stickers(); drawn = true;
   const q = $("#q"); q.value = list.q; aim(q); apply(true);
   q.addEventListener("input", () => {
     aim(q); list.q = q.value; apply();
@@ -200,7 +279,7 @@ function startHave() {
   const l = $("[data-lang]"); l.href = l.getAttribute("href") + "?have=" + v;
 }
 function startApp() {
-  startHave();
+  startHave(); starsNow(true);
   $$(".strip img").forEach(im => { if (!im.complete) im.addEventListener("load", () => im.classList.add("ld"), {once: true}); });
   const strip = $(".strip"); if (!strip) return;
   const nav = $(".nav"), [p, n] = $$("button", nav);
@@ -355,6 +434,7 @@ D.addEventListener("click", e => {
   if (el(".help summary")) { e.preventDefault(); const d = el(".help"); return setHelp(d, !d.open || d.classList.contains("closing")); }
   if (x = el("[data-get]")) return got(x);
   if (x = el("[data-copy]")) return copy(x);
+  if (el("[data-unrate]")) { const id = D.body.dataset.id, again = trouble[id]; ($(".rate input:checked") || $(".rate input")).focus({preventScroll: true}); return vote(id, again ? want[id] : 0); }
   if (x = el(".hash")) {
     const s = $("#sha"), r = $(".receipt"), open = s.hidden, h = r.offsetHeight;
     x.setAttribute("aria-expanded", open);
@@ -389,6 +469,7 @@ D.addEventListener("keydown", e => {
     if (q) { q.focus(); q.select(); } else goHome($("[data-home]"), true);
   }
 });
+D.addEventListener("change", e => { if (e.target.name === "stars") vote(D.body.dataset.id, +e.target.value); });
 D.addEventListener("cancel", e => { if (e.target.matches?.(".view")) { e.preventDefault(); if (!e.target.classList.contains("closing")) history.back(); } }, true);
 W.addEventListener("popstate", e => {
   if (location.pathname === here) { trip++; closeView(); return; }
@@ -408,8 +489,19 @@ const again = history.state;
 if (again) { try { const s = JSON.parse(store("list")); if (s) list = {...fresh(), ...s, ...($(".shelves") && {sort: sortAsked()})}; } catch {} }
 else history.replaceState({y: 0}, "");
 H.classList.add("ready");
-if (again?.y) H.classList.remove("first");
+if (again?.y) H.classList.remove("first", "wait");
 start();
 if (again?.y) scrollTo({top: again.y, behavior: "instant"});
 setTimeout(() => H.classList.remove("first"), 2600);
+W.rated?.then(all => {
+  if (obj(all) !== all) return H.classList.remove("wait");
+  rates = all; live = true;
+  // The Worker may hold its list for a minute and the browser for one more.
+  for (const id in own) if (Date.now() - own[id]?.t < 13e4) rates[id] = own[id].r; else delete own[id];
+  disk("rates", rates);
+  const wait = H.classList.contains("wait");
+  if (!drawn || wait) rank = {...rates};
+  if (wait) { apply(true); H.classList.remove("wait"); }
+  stickers(); starsNow();
+});
 })();
