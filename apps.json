@@ -9,6 +9,22 @@
    "date": "2026-12-26",
    "bytes": 4480530,
    "sha256": "4b81b1ceeb8a3ec3de7098fd250e4398d870c3f672ea2aac4d58af56454c4f93",
+   "news": {
+    "fa": [
+     "منوی استارت تازه با فایل‌های اخیر و گروه‌های دلخواه",
+     "ظاهر شیشه‌ای تازه برای نوار",
+     "فهرست کلیپ‌بورد با کلید Win+V همراه جستجو",
+     "جابه‌جایی بین پنجره‌ها با تصویر زنده در Alt+Tab",
+     "روی ویندوز ۱۰ هم اجرا می‌شود"
+    ],
+    "en": [
+     "New Start menu with recent files and groups of favourites",
+     "New glass look for the bar",
+     "Clipboard list on Win+V with search",
+     "Alt+Tab with live windows",
+     "Runs on Windows 10 too"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/rust-taskbar",
    "page": "https://sajjad-majdi.github.io/store/rust-taskbar/"
   },
@@ -20,6 +36,22 @@
    "date": "2026-12-25",
    "bytes": 5615307,
    "sha256": "abda3585c38558e2342d8afba5fddf5d82e37d84005819c03c4af47d047f8351",
+   "news": {
+    "fa": [
+     "پهنا و ترتیب ستون‌ها با کشیدن عوض می‌شود",
+     "موسیقی و ویدیو و عکس ستون‌های خودشان را دارند",
+     "عکس‌ها به شکل نمایش تمام‌صفحه پخش می‌شوند",
+     "کپی از گوشی سریع‌تر شروع می‌شود",
+     "به‌روزرسانی‌ها امضای دیجیتال دارند"
+    ],
+    "en": [
+     "Drag column edges and titles to resize and move them",
+     "Music, videos and pictures have their own columns",
+     "Full-screen slideshow for pictures",
+     "Copies from a phone start sooner",
+     "Updates are signed"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/rust-file-explorer",
    "page": "https://sajjad-majdi.github.io/store/rust-file-explorer/"
   },
@@ -31,6 +63,16 @@
    "date": "2026-12-25",
    "bytes": 1108228,
    "sha256": "35e485df0755d0898e30f08dc899d2328cf340d86cb1973ce36f8e5063c0afa9",
+   "news": {
+    "fa": [
+     "به‌روزرسانی‌ها امضای دیجیتال دارند",
+     "نصب امن‌تر شد"
+    ],
+    "en": [
+     "Updates are signed",
+     "Safer setup"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/rust-task-manager",
    "page": "https://sajjad-majdi.github.io/store/rust-task-manager/"
   },
@@ -42,6 +84,18 @@
    "date": "2026-12-25",
    "bytes": 3309770,
    "sha256": "14a89425b0910f811cfeba5f64aa7277eb4489a15e046af0cb364e7864285d7d",
+   "news": {
+    "fa": [
+     "دوباره روی ویندوز ۱۰ باز می‌شود",
+     "آیکون تازه",
+     "به‌روزرسانی‌ها امضای دیجیتال دارند"
+    ],
+    "en": [
+     "Opens on Windows 10 again",
+     "New icon",
+     "Updates are signed"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/everything-search",
    "page": "https://sajjad-majdi.github.io/store/everything-search/"
   },
@@ -53,6 +107,20 @@
    "date": "2026-12-25",
    "bytes": 2002527,
    "sha256": "8b8341449b645ce8586d99a30ae0fc669bee5037ac5de4a0efc0f14d6a2df1c0",
+   "news": {
+    "fa": [
+     "هر صف یک دکمه برای شروع و توقف همه‌ی دانلودها دارد",
+     "آیکون کنار ساعت پیشرفت دانلود را نشان می‌دهد",
+     "رنگ افزونه با رنگ برنامه یکی می‌شود",
+     "دوباره روی ویندوز ۱۰ باز می‌شود"
+    ],
+    "en": [
+     "One button starts or stops a whole queue",
+     "The icon by the clock shows the progress",
+     "The extension takes the colour of the app",
+     "Opens on Windows 10 again"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/rdm",
    "page": "https://sajjad-majdi.github.io/store/rdm/"
   },
@@ -64,6 +132,18 @@
    "date": "2026-12-25",
    "bytes": 908174,
    "sha256": "978b3ada81c9fe8b67f960cc7169cb1ceeec7f2e5dca257703648198c257b0e2",
+   "news": {
+    "fa": [
+     "دکمه‌ها هنگام پخش موسیقی هم کنار می‌روند",
+     "صدا با چرخ موس روی دکمه‌ی نوار وظیفه تنظیم می‌شود",
+     "به‌روزرسانی‌ها امضای دیجیتال دارند"
+    ],
+    "en": [
+     "Controls also step aside for music",
+     "The wheel over the taskbar button sets the volume",
+     "Updates are signed"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/rplayer",
    "page": "https://sajjad-majdi.github.io/store/rplayer/"
   },
@@ -75,6 +155,14 @@
    "date": "2026-10-07",
    "bytes": 29752494,
    "sha256": "66682c24e4e3760fae3bba4ee605aa9b13d201356fb65c9de2aa6f3cd80775a4",
+   "news": {
+    "fa": [
+     "نصب‌کننده‌ی کامل با همه‌ی فایل‌های لازم"
+    ],
+    "en": [
+     "A complete setup with every needed file"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/squish-windows",
    "page": "https://sajjad-majdi.github.io/store/squish-windows/"
   },
@@ -86,6 +174,14 @@
    "date": "2026-10-31",
    "bytes": 104558845,
    "sha256": "d8faf319e5d3327cf10c1cc4ed6a0d2a4b8090b20a1d4dbd719b42deb58740d3",
+   "news": {
+    "fa": [
+     "بعد از روشن شدن ویندوز خودش اجرا می‌شود"
+    ],
+    "en": [
+     "Starts by itself with Windows"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/goya",
    "page": "https://sajjad-majdi.github.io/store/goya/"
   },
@@ -97,6 +193,16 @@
    "date": "2026-12-23",
    "bytes": 2165126,
    "sha256": "584c996cf73345e6e42b8c80d3f42a97d3122234d65e8f0bb76c082809468600",
+   "news": {
+    "fa": [
+     "پشتیبان‌گیری گوگل‌درایو درست شد",
+     "عنوان کارهای صوتی کوتاه‌تر و مرتب‌تر شد"
+    ],
+    "en": [
+     "Google Drive backup works again",
+     "Titles of voice tasks are shorter and tidier"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/lumen-keep",
    "page": "https://sajjad-majdi.github.io/store/lumen-keep/"
   },
@@ -108,6 +214,16 @@
    "date": "2026-12-23",
    "bytes": 4455720,
    "sha256": "e8d5de38a5e361280197b756a272f5b668b01b3262e6cf193e8f26f56a5a502d",
+   "news": {
+    "fa": [
+     "فایل و گالری و موسیقی و ویدیو در یک اپ جمع شد",
+     "فیلم‌ها با صدای AC3 و DTS هم پخش می‌شوند"
+    ],
+    "en": [
+     "Files, gallery, music and video in one app",
+     "Films with AC3 and DTS sound play too"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/facet-files",
    "page": "https://sajjad-majdi.github.io/store/facet-files/"
   },
@@ -119,6 +235,16 @@
    "date": "2026-10-18",
    "bytes": 1148717,
    "sha256": "7143289bdd187e64b4d47258abadd2239af907e71615ca11622691a9fa9b4eed",
+   "news": {
+    "fa": [
+     "گالری بعد از مرتب‌سازی از بالا شروع می‌شود",
+     "صفحه‌ی پایان در حالت افقی درست شد"
+    ],
+    "en": [
+     "The gallery starts at the top after sorting",
+     "The last screen is right in landscape"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/squish-android",
    "page": "https://sajjad-majdi.github.io/store/squish-android/"
   },
@@ -130,6 +256,14 @@
    "date": "2026-10-31",
    "bytes": 61158153,
    "sha256": "01b6a85c9ceca6a3a9ba2b91a4fb0dec0ae5a0c51c4757377193a412545a3315",
+   "news": {
+    "fa": [
+     "اولین نسخه‌ی عمومی"
+    ],
+    "en": [
+     "First public version"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/phoneclaw",
    "page": "https://sajjad-majdi.github.io/store/phoneclaw/"
   },
@@ -141,6 +275,14 @@
    "date": "2026-10-31",
    "bytes": 20030146,
    "sha256": "72f142585a6f85b920c16c425ed31951ae78c118d9f7112d2b91dda10f8ff411",
+   "news": {
+    "fa": [
+     "اولین نسخه‌ی عمومی"
+    ],
+    "en": [
+     "First public version"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/nevis",
    "page": "https://sajjad-majdi.github.io/store/nevis/"
   },
@@ -152,6 +294,14 @@
    "date": "2026-10-31",
    "bytes": 63344519,
    "sha256": "07ec3e03883f5f929766f643f0f87216b29a7866956a85e7360011a945bf19f6",
+   "news": {
+    "fa": [
+     "اولین نسخه‌ی عمومی"
+    ],
+    "en": [
+     "First public version"
+    ]
+   },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/analyzer",
    "page": "https://sajjad-majdi.github.io/store/analyzer/"
   }
