@@ -9,7 +9,7 @@ One place for my Windows and Android apps: browse, read what each one does, down
 
 - `data/apps.json` is the only source of names, texts, versions, sizes, hashes and links.
 - `build.py` (Python, no packages) turns it and `src/` into static pages in `site/`.
-- `worker/` serves the pages on Cloudflare and streams installers over 15 MB from their fixed release address. `worker/files.json` is made from the data.
+- `worker/` serves the pages on Cloudflare and streams installers from their fixed release address (older small files still come from another mirror). `worker/files.json` is made from the data.
 
 ## A new version of an app
 

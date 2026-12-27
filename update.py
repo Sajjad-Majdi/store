@@ -9,9 +9,7 @@ import argparse, datetime, hashlib, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 DATA = ROOT / 'data' / 'apps.json'
-SMALL = 'https://sajjad-majdi.ource--ode.workers.dev/dl/'   # files of the portfolio mirror (up to 15 MB)
-BIG = 'https://sajjad-store.ource--ode.workers.dev/get/'    # streamed by this store's own Worker
-LIMIT = 15_000_000
+GET = 'https://sajjad-store.ource--ode.workers.dev/get/'    # streamed by this store's own Worker from the GitHub release, with ranges
 VERSION = re.compile(r'\d+(?:\.\d+)+')
 
 
@@ -26,7 +24,7 @@ def number(v):
 def worker_files(data):
     """The fixed lists of the Worker: files it streams, and the newest file of every app for /get/<id>."""
     out = {
-        'files': {a['file']: {'from': a['github'], 'bytes': a['bytes'], 'sha256': a['sha256']} for a in data['apps'] if a['url'].startswith(BIG)},
+        'files': {a['file']: {'from': a['github'], 'bytes': a['bytes'], 'sha256': a['sha256']} for a in data['apps'] if a['url'].startswith(GET)},
         'newest': {a['id']: a['url'] for a in data['apps'] if not a.get('hidden')},
     }
     (ROOT / 'worker' / 'files.json').write_text(json.dumps(out, indent=1) + '\n', 'utf-8', newline='\n')
@@ -61,12 +59,12 @@ def main():
             sys.exit(f'{name} is not an installer for {app["platform"]}')
         size = len(blob)
         app.update(version=version, date=a.date, bytes=size, sha256=hashlib.sha256(blob).hexdigest(), file=name,
-                   url=(BIG if size > LIMIT else SMALL) + name,
+                   url=GET + name,
                    github=a.github or app['github'].replace(app['github'].rsplit('/', 1)[1], name).replace(old, version),
                    news={k: [s.strip() for s in v.split('|') if s.strip()] for k, v in (('fa', a.fa), ('en', a.en))})
         DATA.write_text(json.dumps(data, ensure_ascii=False, indent=1) + '\n', 'utf-8', newline='\n')
         print(f'{app["id"]}: {old} -> {version}, {size} bytes')
-        print('The file must be reachable at', app['github'] if size > LIMIT else app['url'])
+        print('The file must be reachable at', app['github'])
     worker_files(data)
     subprocess.run([sys.executable, str(ROOT / 'build.py')], check=True)
 

@@ -10,6 +10,11 @@
    "bytes": 104558845,
    "sha256": "d8faf319e5d3327cf10c1cc4ed6a0d2a4b8090b20a1d4dbd719b42deb58740d3"
   },
+  "Nimkat-1.9.0.apk": {
+   "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nimkat-v1.9.0/Nimkat-1.9.0.apk",
+   "bytes": 364023,
+   "sha256": "ca6b9ca436728499a87583f4d173286dc7f1448a00ce1e3d39b1375d3f578663"
+  },
   "PhoneClaw-1.0.4.apk": {
    "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/phoneclaw-v1.0.4/PhoneClaw-1.0.4.apk",
    "bytes": 61158153,
@@ -36,6 +41,7 @@
   "squish-windows": "https://sajjad-store.ource--ode.workers.dev/get/Squish_1.1.0_x64-setup.exe",
   "goya": "https://sajjad-store.ource--ode.workers.dev/get/Goya-0.1.3-setup.exe",
   "lumen-keep": "https://sajjad-majdi.ource--ode.workers.dev/dl/LumenKeep-1.8.1.apk",
+  "nimkat": "https://sajjad-store.ource--ode.workers.dev/get/Nimkat-1.9.0.apk",
   "facet-files": "https://sajjad-majdi.ource--ode.workers.dev/dl/Facet-Files-1.1.apk",
   "squish-android": "https://sajjad-majdi.ource--ode.workers.dev/dl/Squish-1.0.4.apk",
   "phoneclaw": "https://sajjad-store.ource--ode.workers.dev/get/PhoneClaw-1.0.4.apk",

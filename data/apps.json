@@ -879,6 +879,140 @@
    "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/lumen-keep-v1.8.1/LumenKeep-1.8.1.apk"
   },
   {
+   "id": "nimkat",
+   "platform": "android",
+   "group": "work",
+   "name": {
+    "fa": "نیمکت برای ادوب کانکت",
+    "en": "Nimkat for Adobe Connect"
+   },
+   "line": {
+    "fa": "کلاس‌های ادوب کانکت با ظاهری ساده و مناسب گوشی",
+    "en": "Adobe Connect classes with a simple look made for phones"
+   },
+   "about": {
+    "fa": [
+     "لینک کلاس را بچسبانید تا تخته و گفتگو و حاضران را مرتب روی گوشی ببینید",
+     "جلسه‌های ضبط‌شده با سرعت نیم تا سه برابر پخش می‌شوند",
+     "ده دقیقه پیش از کلاس یادآوری می‌کند اگر آن را روشن کنید",
+     "نام و رمز ورود فقط با خواست شما و رمزشده روی همین گوشی می‌ماند",
+     "گزارش مشکل فقط با لمس شما فرستاده می‌شود و نام و رمز و لینک کلاس در آن نیست",
+     "این برنامه مستقل است و ساخته‌ی شرکت ادوب نیست"
+    ],
+    "en": [
+     "Paste the link of a class and see board, chat and people in order on the phone",
+     "Recorded sessions play at half to three times the speed",
+     "It reminds you ten minutes before a class if you switch that on",
+     "Name and password stay encrypted on this phone and only if you want it",
+     "A problem report goes out only by your tap and holds no names, passwords or class links",
+     "This app is independent and not made by Adobe"
+    ]
+   },
+   "words": [
+    "nimkat",
+    "adobe connect",
+    "adobe",
+    "connect",
+    "online class",
+    "webinar",
+    "نیمکت",
+    "ادوب کانکت",
+    "ادوبی کانکت",
+    "ادوبی",
+    "کانکت",
+    "کلاس مجازی",
+    "کلاس آنلاین",
+    "کلاس انلاین",
+    "وبینار",
+    "دانشگاه",
+    "استاد",
+    "دانشجو",
+    "ضبط کلاس"
+   ],
+   "needs": {
+    "fa": "اندروید ۸ یا بالاتر",
+    "en": "Android 8 or newer"
+   },
+   "version": "1.9.0",
+   "date": "2026-12-27",
+   "bytes": 364023,
+   "sha256": "ca6b9ca436728499a87583f4d173286dc7f1448a00ce1e3d39b1375d3f578663",
+   "file": "Nimkat-1.9.0.apk",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/Nimkat-1.9.0.apk",
+   "news": {
+    "fa": [
+     "نام و آیکون تازه",
+     "خبر نسخه‌ی تازه و به‌روزرسانی از داخل برنامه",
+     "صفحه‌ی درباره‌ی برنامه"
+    ],
+    "en": [
+     "New name and icon",
+     "News of a newer version and updating inside the app",
+     "An about page"
+    ]
+   },
+   "note": {
+    "fa": "با ادوب کانکت نسخه‌ی ۱۱ به بالا کار می‌کند و نسخه‌ی ۱۰٫۵ هنوز پشتیبانی نمی‌شود",
+    "en": "It works with Adobe Connect servers from version 11 and does not support version 10.5 yet"
+   },
+   "icon": "icons/nimkat.webp",
+   "colors": [
+    "#23936a",
+    "#ffb24a"
+   ],
+   "shots": [
+    {
+     "src": "shots/nimkat-1.webp",
+     "w": 540,
+     "h": 1167,
+     "alt": {
+      "fa": "فهرست کلاس‌ها",
+      "en": "Class list"
+     }
+    },
+    {
+     "src": "shots/nimkat-2.webp",
+     "w": 540,
+     "h": 1167,
+     "alt": {
+      "fa": "کلاس با تخته و گفتگو",
+      "en": "A class with board and chat"
+     }
+    },
+    {
+     "src": "shots/nimkat-3.webp",
+     "w": 540,
+     "h": 1167,
+     "alt": {
+      "fa": "حاضران کلاس",
+      "en": "People in the class"
+     }
+    },
+    {
+     "src": "shots/nimkat-4.webp",
+     "w": 540,
+     "h": 1167,
+     "alt": {
+      "fa": "کلاس با تم تیره",
+      "en": "A class in the dark theme"
+     }
+    },
+    {
+     "src": "shots/nimkat-5.webp",
+     "w": 540,
+     "h": 1167,
+     "alt": {
+      "fa": "ورود با حساب دانشگاه",
+      "en": "Signing in"
+     }
+    }
+   ],
+   "code": null,
+   "twin": null,
+   "upgrade": true,
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nimkat-v1.9.0/Nimkat-1.9.0.apk"
+  },
+  {
    "id": "facet-files",
    "platform": "android",
    "group": "files",
