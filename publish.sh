@@ -15,5 +15,8 @@ if [ -z "$old" ] || [ "$(git rev-parse "$old^{tree}")" != "$tree" ]; then
 fi
 rm -f "$GIT_INDEX_FILE"; unset GIT_INDEX_FILE
 git push origin main gh-pages
+# Once an hour wrangler loads the whole version list of itself (about 16 MB, not compressed) only to say "update available".
+# Its own cache file says when it asked last: mark it as fresh.
+node -e 'const fs=require("fs"),p=require("path"),d=p.join(require("os").tmpdir(),"update-check"),f=p.join(d,"wrangler-latest.json");fs.mkdirSync(d,{recursive:true});let latest="0.0.0";try{latest=JSON.parse(fs.readFileSync(f,"utf8")).latest}catch{}fs.writeFileSync(f,JSON.stringify({latest,lastUpdate:Date.now()}))'
 WRANGLER_SEND_METRICS=false wrangler deploy
 python check.py
