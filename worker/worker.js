@@ -5,7 +5,7 @@ import { files, newest } from './files.json';
 import { count } from './downloads.js';
 import { ratings } from './ratings.js';
 
-const TYPE = { apk: 'application/vnd.android.package-archive', exe: 'application/vnd.microsoft.portable-executable' };
+const TYPE = { zip: 'application/zip', apk: 'application/vnd.android.package-archive', exe: 'application/vnd.microsoft.portable-executable' };
 
 export default {
   async fetch(request, env, ctx) {

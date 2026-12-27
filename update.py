@@ -57,7 +57,7 @@ def main():
         if version == old and hashlib.sha256(a.installer.read_bytes()).hexdigest() != app['sha256'] and not a.same:
             sys.exit(f'{version} is in the store with another file. Give the app a new version, or --same to replace it')
         blob = a.installer.read_bytes()
-        if blob[:2] != (b'PK' if app['platform'] == 'android' else b'MZ'):
+        if blob[:2] != (b'MZ' if name.lower().endswith('.exe') else b'PK'):
             sys.exit(f'{name} is not an installer for {app["platform"]}')
         size = len(blob)
         app.update(version=version, date=a.date, bytes=size, sha256=hashlib.sha256(blob).hexdigest(), file=name,

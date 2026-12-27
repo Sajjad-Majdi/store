@@ -88,6 +88,7 @@ ICON = {
     "star": '<path d="m12 2.6 2.9 6 6.6.9-4.8 4.6 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6L2.5 9.5l6.6-.9z"/>',
     "theme": '<g class="sun"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></g><path class="moon" d="M20 14.2A8.3 8.3 0 0 1 9.8 4 8.3 8.3 0 1 0 20 14.2z"/>',
     "android": '<path d="M4 17a8 8 0 0 1 16 0zM7 6.2 8.8 9.6M17 6.2l-1.8 3.4M9 13.6v.1M15 13.6v.1"/>',
+    "extension": '<path d="M9.5 4.5a2 2 0 0 1 4 0V6H17a1 1 0 0 1 1 1v3.500h1.500a2 2 0 0 1 0 4H18V18a1 1 0 0 1-1 1h-3.500v-1.500a2 2 0 0 0-4 0V19H6a1 1 0 0 1-1-1v-3.500h1.500a2 2 0 0 0 0-4H5V7a1 1 0 0 1 1-1h3.500z"/>',
     "windows": '<path d="M4 6.4 10.6 5.4v6H4zM13.4 5 20 4v7.4h-6.6zM4 12.9h6.6v6L4 17.9zM13.4 12.9H20V20l-6.6-1z"/>',
 }
 
@@ -179,7 +180,7 @@ def card(a, lang, r, n):
     return (f'<li class="card" data-id="{a["id"]}" data-g="{a["group"]}" data-s="{a["platform"]}" data-d="{a["date"]}" style="--n:{n}"><a href="{a["id"]}/">'
             f'<span class="stage">{box(a, r, sticker)}</span><span class="label"><strong>{bdi(loc(a["name"][lang], lang))}</strong>'
             f'<span class="line">{esc(loc(a["line"][lang], lang))}</span><time class="when" datetime="{a["date"]}">{date(a["date"], lang)}</time>'
-            f'<span class="tag">{svg(a["platform"], a["platform"])}<span>{esc(STR[a["platform"]][lang])}</span><b>{size(a["bytes"], lang)}</b><span class="loads" hidden>{svg("down")}<b aria-hidden="true"></b><span class="sr"></span></span></span><span class="sr rated"></span></span></a></li>')
+            f'<span class="tag">{svg(a.get("mark") or a["platform"], a.get("mark") or a["platform"])}<span>{esc(STR[a.get("mark") or a["platform"]][lang])}</span><b>{size(a["bytes"], lang)}</b><span class="loads" hidden>{svg("down")}<b aria-hidden="true"></b><span class="sr"></span></span></span><span class="sr rated"></span></span></a></li>')
 
 
 def home_page(lang):
@@ -219,6 +220,27 @@ def home_page(lang):
 '''
 
 
+def extension_steps(r, lang):
+    """How an extension gets into the browser, with a small picture for each step."""
+    word = lambda x, y, s, more="": f'<text x="{x}" y="{y}" {more}>{s}</text>'
+    pic = [
+        '<rect class="f" x="8" y="13" width="46" height="34" rx="6"/><path class="w" d="M31 13v20M27 17h8M27 23h8M27 29h8"/><path class="a" d="M70 30h30m-9-8 9 8-9 8"/><path class="g" d="M116 18a5 5 0 0 1 5-5h13l6 6h22a5 5 0 0 1 5 5v18a5 5 0 0 1-5 5h-41a5 5 0 0 1-5-5z"/>',
+        '',
+        word(8, 36, "Developer mode") + '<rect class="g" x="138" y="19" width="42" height="23" rx="11.500"/><circle class="k" cx="168" cy="30.500" r="8"/>',
+        '<rect class="g" x="8" y="13" width="146" height="34" rx="17"/>' + word(81, 35.500, "Load unpacked", 'class="on" text-anchor="middle"') + '<path class="p" d="m142 34 6 20 5-7 8-2z"/>',
+        '']
+    out = ""
+    for n, text in enumerate(STR["help_extension"][lang]):
+        show = f'<svg class="step" viewBox="0 0 190 60" aria-hidden="true">{pic[n]}</svg>' if pic[n] else ""
+        if n == 1:
+            show = (f'<span class="addr"><code dir="ltr">chrome://extensions</code><button type="button" class="btn2" data-copy="chrome://extensions" data-ok="{esc(STR["copied"][lang])}" data-no="{esc(STR["copyfail"][lang])}">'
+                    f'<span class="t">{esc(STR["copy"][lang])}</span></button></span>')
+        if n == 4:
+            show = f'<img class="step" src="{r}shots/better-adobe-connect-chrome-add.webp" width="292" height="128" alt="" loading="lazy">'
+        out += f'<li><span class="say">{esc(text)}{show}</span></li>'
+    return out
+
+
 def app_page(a, lang):
     r = "../" if lang == "fa" else "../../"
     home = "../"
@@ -226,13 +248,14 @@ def app_page(a, lang):
     t = lambda k: esc(STR[k][lang])
     L = lambda s: esc(loc(s, lang))
     s, name = a["platform"], loc(a["name"][lang], lang)
+    kind_of = a.get("mark") or s
     ver = a["version"].translate(FA) if lang == "fa" else a["version"]
     twin = BY_ID.get(a.get("twin") or "")
-    twin_link = f'<a class="btn2" href="../{twin["id"]}/" data-f>{svg(twin["platform"], twin["platform"])}<span>{t("twin_" + twin["platform"])}</span></a>' if twin else ""
+    twin_link = f'<a class="btn2" href="../{twin["id"]}/" data-f>{svg(twin.get("mark") or twin["platform"], twin.get("mark") or twin["platform"])}<span>{t("twin_" + (twin.get("mark") or twin["platform"]))}</span></a>' if twin else ""
     note = f'<p class="note" data-f>{svg("info")}<span>{L(a["note"][lang])}</span></p>' if a.get("note") else ""
     own = f'<p class="keep own" data-f>{svg("info")}<span>{L(a["own"][lang])}</span></p>\n' if a.get("own") else ""  # whose app it is not, right under the button
     keep = f'<p class="keep" data-f>{svg("check")}<span>{t("keep")}</span></p>\n' if a.get("upgrade") else ""
-    steps = "".join(f"<li>{esc(x)}</li>" for x in STR["help_" + s][lang])
+    steps = extension_steps(r, lang) if kind_of == "extension" else "".join(f"<li>{esc(x)}</li>" for x in STR["help_" + s][lang])
     shots = ""
     if a["shots"]:
         items = "".join(f'<li><a href="{r}{esc(p["src"])}" data-shot><img src="{r}{esc(p["src"])}" width="{p["w"]}" height="{p["h"]}" alt="{L(p["alt"][lang])}" loading="lazy" decoding="async"></a></li>' for p in a["shots"])
@@ -261,8 +284,8 @@ def app_page(a, lang):
 <p class="edition"><span>{t("version")} <bdi dir="ltr">{ver}</bdi></span><time datetime="{a["date"]}">{date(a["date"], lang)}</time><span class="loads" hidden></span></p>
 {note}
 <div class="have" data-f hidden data-v="{esc(a["version"])}" data-update="{t("update")}"><div class="is-older"><strong>{t("newer")}</strong><p class="vs"><span>{t("yours")} <b><bdi class="mine" dir="ltr"></bdi></b></span>{svg("next", "flip")}<span>{t("ours")} <b><bdi dir="ltr">{ver}</bdi></b></span></p></div><div class="is-latest"><strong>{svg("check")}{t("latest")}</strong></div></div>
-<p class="only {s}" data-f>{svg(s, s)}<span>{t("only_" + s)}</span></p>
-<a class="get" data-f href="{esc(a["url"])}" download rel="noopener" data-get><span class="ico">{svg("down")}{svg("check")}</span><span class="roll"><span class="a">{t("dl_" + s)}</span><span class="b" aria-hidden="true">{t("started")}</span></span><b>{size(a["bytes"], lang)}</b></a>
+<p class="only {s}" data-f>{svg(kind_of, kind_of)}<span>{t("only_" + kind_of)}</span></p>
+<a class="get" data-f href="{esc(a["url"])}" download rel="noopener" data-get><span class="ico">{svg("down")}{svg("check")}</span><span class="roll"><span class="a">{t("dl_" + kind_of)}</span><span class="b" aria-hidden="true">{t("started")}</span></span><b>{size(a["bytes"], lang)}</b></a>
 <span class="sr" role="status" aria-live="polite" data-said></span>
 {own}{keep}{rate}{twin_link}<details class="help" data-f><summary>{t("help")}{svg("chev")}</summary><ol>{steps}</ol></details>
 </div>
@@ -327,6 +350,7 @@ def main():
     for a in APPS:
         for p in [a["icon"]] + [s["src"] for s in a["shots"]]:
             want[p] = (SRC / p).read_bytes()
+    want["shots/better-adobe-connect-chrome-add.webp"] = (SRC / "shots/better-adobe-connect-chrome-add.webp").read_bytes()    # in the install help
     OUT.mkdir(exist_ok=True)
     for p in sorted(OUT.rglob("*"), reverse=True):
         if p.is_file() and p.relative_to(OUT).as_posix() not in want:

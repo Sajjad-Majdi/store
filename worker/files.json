@@ -15,6 +15,11 @@
    "bytes": 368595,
    "sha256": "e63c6b06add11c66f692ff6fdd40315272ddad4095717863428206def6ab1662"
   },
+  "Better-Adobe-Connect-Chrome-1.9.1.zip": {
+   "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/better-adobe-connect-chrome-v1.9.1/Better-Adobe-Connect-Chrome-1.9.1.zip",
+   "bytes": 196158,
+   "sha256": "e91eea237dd587495da23e2963f4b8ab90cff00dda6fcd1013ffb7473af792b9"
+  },
   "PhoneClaw-1.0.4.apk": {
    "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/phoneclaw-v1.0.4/PhoneClaw-1.0.4.apk",
    "bytes": 61158153,
@@ -43,6 +48,7 @@
   "lumen-keep": "https://sajjad-majdi.ource--ode.workers.dev/dl/LumenKeep-1.8.1.apk",
   "better-adobe-connect": "https://sajjad-store.ource--ode.workers.dev/get/Better-Adobe-Connect-1.9.1.apk",
   "nimkat": "https://sajjad-store.ource--ode.workers.dev/get/Better-Adobe-Connect-1.9.1.apk",
+  "better-adobe-connect-chrome": "https://sajjad-store.ource--ode.workers.dev/get/Better-Adobe-Connect-Chrome-1.9.1.zip",
   "facet-files": "https://sajjad-majdi.ource--ode.workers.dev/dl/Facet-Files-1.1.apk",
   "squish-android": "https://sajjad-majdi.ource--ode.workers.dev/dl/Squish-1.0.4.apk",
   "phoneclaw": "https://sajjad-store.ource--ode.workers.dev/get/PhoneClaw-1.0.4.apk",
@@ -61,6 +67,7 @@
   "lumenkeep-#.apk": "lumen-keep",
   "better-adobe-connect-#.apk": "better-adobe-connect",
   "nimkat-#.apk": "better-adobe-connect",
+  "better-adobe-connect-chrome-#.zip": "better-adobe-connect-chrome",
   "facet-files-#.apk": "facet-files",
   "squish-#.apk": "squish-android",
   "hamyar-#.apk": "hamyar",

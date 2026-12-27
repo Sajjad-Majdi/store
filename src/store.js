@@ -418,6 +418,15 @@ const start = () => {
 };
 
 /* ---------- events ---------- */
+async function copy(b) {
+  const t = $(".t", b), word = t.dataset.w ||= t.textContent; let ok = true;
+  try { await navigator.clipboard.writeText(b.dataset.copy); } catch {
+    const r = D.createRange(), s = getSelection(); r.selectNodeContents(b.previousElementSibling); s.removeAllRanges(); s.addRange(r); ok = D.execCommand("copy"); s.removeAllRanges();
+  }
+  const say = w => { t.textContent = w; move(t, [{opacity: 0, transform: "translateY(9px)"}, {opacity: 1, transform: "none"}], 260); };
+  say(ok ? b.dataset.ok : b.dataset.no); $("[data-said]").textContent = t.textContent;
+  clearTimeout(b.t); b.t = setTimeout(() => say(word), 2200);
+}
 D.addEventListener("click", e => {
   const el = s => e.target.closest(s);
   let x;
@@ -425,6 +434,7 @@ D.addEventListener("click", e => {
     if (x = el("[data-go]")) stepView(+x.dataset.go); else if (!el(".closing")) history.back();
     return;
   }
+  if (x = el("[data-copy]")) return copy(x);
   if (x = el("[data-theme-btn]")) {
     const t = H.dataset.theme === "dark" ? "light" : "dark", set = () => paint(t);
     try { localStorage.setItem("theme", t); } catch {}

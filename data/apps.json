@@ -1010,13 +1010,129 @@
     }
    ],
    "code": null,
-   "twin": null,
+   "twin": "better-adobe-connect-chrome",
    "upgrade": true,
    "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/better-adobe-connect-v1.9.1/Better-Adobe-Connect-1.9.1.apk",
    "own": {
     "fa": "این برنامه مستقل است و ساخته‌ی شرکت ادوب نیست",
     "en": "This app is independent and not made by Adobe"
    }
+  },
+  {
+   "id": "better-adobe-connect-chrome",
+   "platform": "windows",
+   "mark": "extension",
+   "group": "work",
+   "name": {
+    "fa": "Better Adobe Connect",
+    "en": "Better Adobe Connect"
+   },
+   "line": {
+    "fa": "افزونه‌ی کروم و اج برای کلاس‌های ادوب کانکت",
+    "en": "A Chrome and Edge extension for Adobe Connect classes"
+   },
+   "about": {
+    "fa": [
+     "تخته و گفتگو و حاضران کلاس را در مرورگر با ظاهری ساده و مرتب نشان می‌دهد",
+     "سایت هر دانشگاه با یک لمس اضافه می‌شود و مرورگر فقط برای همان سایت اجازه می‌پرسد",
+     "استاد و دانشجو هر دو می‌توانند از آن استفاده کنند",
+     "جلسه‌های ضبط‌شده با سرعت نیم تا سه برابر پخش می‌شوند",
+     "گزارش مشکل فقط با لمس شما فرستاده می‌شود و نام و رمز و لینک کلاس در آن نیست"
+    ],
+    "en": [
+     "Shows board, chat and people of a class in the browser with a simple and tidy look",
+     "Every university site is added with one tap and the browser asks for that one site only",
+     "Teachers and students can both use it",
+     "Recorded sessions play at half to three times the speed",
+     "A problem report goes out only by your tap and holds no names, passwords or class links"
+    ]
+   },
+   "own": {
+    "fa": "این برنامه مستقل است و ساخته‌ی شرکت ادوب نیست",
+    "en": "This app is independent and not made by Adobe"
+   },
+   "words": [
+    "better adobe connect",
+    "better",
+    "adobe connect",
+    "adobe",
+    "connect",
+    "online class",
+    "webinar",
+    "نیمکت",
+    "ادوب کانکت",
+    "ادوبی کانکت",
+    "ادوبی",
+    "کانکت",
+    "کلاس مجازی",
+    "کلاس آنلاین",
+    "کلاس انلاین",
+    "وبینار",
+    "دانشگاه",
+    "استاد",
+    "دانشجو",
+    "ضبط کلاس",
+    "chrome",
+    "edge",
+    "extension",
+    "کروم",
+    "اج",
+    "افزونه",
+    "اکستنشن",
+    "مرورگر"
+   ],
+   "needs": {
+    "fa": "کروم یا اج نسخه‌ی ۱۱۱ یا بالاتر",
+    "en": "Chrome or Edge 111 or newer"
+   },
+   "version": "1.9.1",
+   "date": "2026-12-27",
+   "bytes": 196158,
+   "sha256": "e91eea237dd587495da23e2963f4b8ab90cff00dda6fcd1013ffb7473af792b9",
+   "file": "Better-Adobe-Connect-Chrome-1.9.1.zip",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/Better-Adobe-Connect-Chrome-1.9.1.zip",
+   "news": {
+    "fa": [
+     "سایت کلاس با یک لمس اضافه می‌شود",
+     "خبر نسخه‌ی تازه داخل افزونه"
+    ],
+    "en": [
+     "Your class site is added with one tap",
+     "News of a newer version inside the extension"
+    ]
+   },
+   "note": {
+    "fa": "با ادوب کانکت نسخه‌ی ۱۱ به بالا کار می‌کند و نسخه‌ی ۱۰٫۵ هنوز پشتیبانی نمی‌شود",
+    "en": "It works with Adobe Connect servers from version 11 and does not support version 10.5 yet"
+   },
+   "icon": "icons/better-adobe-connect.webp",
+   "colors": [
+    "#0b4a3b",
+    "#ffb24a"
+   ],
+   "shots": [
+    {
+     "src": "shots/better-adobe-connect-chrome-1.webp",
+     "w": 1200,
+     "h": 675,
+     "alt": {
+      "fa": "کلاس در مرورگر با تخته و گفتگو",
+      "en": "A class in the browser with board and chat"
+     }
+    },
+    {
+     "src": "shots/better-adobe-connect-chrome-2.webp",
+     "w": 1200,
+     "h": 675,
+     "alt": {
+      "fa": "همان کلاس با تم تیره",
+      "en": "The same class in the dark theme"
+     }
+    }
+   ],
+   "code": null,
+   "twin": "better-adobe-connect",
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/better-adobe-connect-chrome-v1.9.1/Better-Adobe-Connect-Chrome-1.9.1.zip"
   },
   {
    "id": "facet-files",
