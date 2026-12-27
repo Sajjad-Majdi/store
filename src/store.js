@@ -290,16 +290,6 @@ function startApp() {
   strip.addEventListener("scroll", look, {passive: true}); look();
   new ResizeObserver(look).observe(strip);
 }
-async function copy(b) {
-  const t = $(".t", b), word = t.dataset.w ||= t.textContent; let ok = true;
-  try { await navigator.clipboard.writeText(b.dataset.copy); } catch {
-    const r = D.createRange(), s = getSelection(); r.selectNodeContents($("#sha code")); s.removeAllRanges(); s.addRange(r);
-    ok = D.execCommand("copy"); s.removeAllRanges();
-  }
-  const say = (w, on) => { b.classList.toggle("done", on); t.textContent = w; move(t, [{opacity: 0, transform: "translateY(9px)"}, {opacity: 1, transform: "none"}], 260); };
-  say(ok ? b.dataset.ok : b.dataset.no, ok); $("[data-said]").textContent = t.textContent;
-  clearTimeout(b.t); b.t = setTimeout(() => say(word, false), 2200);
-}
 let gt;
 function got(a) {
   a.classList.add("done");
@@ -433,15 +423,7 @@ D.addEventListener("click", e => {
   if (el(".clear")) { setQuery(""); $("#q").focus({preventScroll: true}); return; }
   if (el(".help summary")) { e.preventDefault(); const d = el(".help"); return setHelp(d, !d.open || d.classList.contains("closing")); }
   if (x = el("[data-get]")) return got(x);
-  if (x = el("[data-copy]")) return copy(x);
   if (el("[data-unrate]")) { const id = D.body.dataset.id, again = trouble[id]; ($(".rate input:checked") || $(".rate input")).focus({preventScroll: true}); return vote(id, again ? want[id] : 0); }
-  if (x = el(".hash")) {
-    const s = $("#sha"), r = $(".receipt"), open = s.hidden, h = r.offsetHeight;
-    x.setAttribute("aria-expanded", open);
-    if (open) { s.hidden = false; const d = r.offsetHeight - h; move(r, [{clipPath: `inset(0 0 ${d}px)`}, {clipPath: "inset(0)"}], 340); move(s, [{opacity: 0, transform: "translateY(-12px)"}, {opacity: 1, transform: "none"}]); }
-    else { const d = s.offsetHeight; move(s, [{opacity: 1}, {opacity: 0}], 220); done(move(r, [{clipPath: "inset(0)"}, {clipPath: `inset(0 0 ${d}px)`}], 220)).then(() => { s.hidden = true; }); }
-    return;
-  }
   if (x = el("[data-step]")) { const s = $(".strip"); s.scrollBy({left: s.clientWidth * .7 * x.dataset.step * (H.dir === "rtl" ? -1 : 1), behavior: calm.matches ? "auto" : "smooth"}); return; }
   x = el("a[href]");
   if (!x || e.defaultPrevented || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || x.hasAttribute("download") || x.origin !== location.origin) return;

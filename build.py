@@ -81,7 +81,6 @@ ICON = {
     "next": '<path d="m9 5 7 7-7 7"/>',
     "down": '<g class="arrow"><path d="M12 3v12M6.5 10 12 15.5 17.5 10"/></g><path d="M4 20h16"/>',
     "check": '<path class="tick" pathLength="1" d="m5 12.5 4.5 4.5L19 7.5"/>',
-    "copy": '<rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
     "info": '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.2"/>',
     "clock": '<path d="M4 12a8 8 0 1 0 2.6-5.9L4 8.5M4 4v4.5h4.5M12 8v4.4l3 1.8"/>',
     "chev": '<path d="m6 9 6 6 6-6"/>',
@@ -206,16 +205,6 @@ def home_page(lang):
 '''
 
 
-def barcode(h):
-    x, out = 0, ""
-    for ch in h[:48]:
-        v = int(ch, 16)
-        w, gap = 1 + (v & 3) * .8, 1 + (v >> 2) * .7
-        out += f"M{x:.1f} 0h{w:.1f}v30h-{w:.1f}z"
-        x += w + gap
-    return f'<svg class="bars" viewBox="0 0 {x:.1f} 30" preserveAspectRatio="none" aria-hidden="true"><path d="{out}"/></svg>'
-
-
 def app_page(a, lang):
     r = "../" if lang == "fa" else "../../"
     home = "../"
@@ -272,8 +261,6 @@ def app_page(a, lang):
 <aside class="receipt"><dl>
 <div><dt>{t("size")}</dt><dd>{size(a["bytes"], lang)}</dd></div>
 <div><dt>{t("needs")}</dt><dd>{L(a["needs"][lang])}</dd></div></dl>
-<button type="button" class="hash" aria-expanded="false" aria-controls="sha">{barcode(a["sha256"])}<span>{t("hash")}</span></button>
-<div class="sha" id="sha" hidden><code dir="ltr">{a["sha256"]}</code><button type="button" class="btn2" data-copy="{a["sha256"]}" data-ok="{t("copied")}" data-no="{t("copyfail")}"><span class="ico">{svg("copy")}{svg("check")}</span><span class="t">{t("copy")}</span></button></div>
 </aside>
 </div>
 </article>
