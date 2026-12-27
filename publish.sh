@@ -18,5 +18,6 @@ git push origin main gh-pages
 # Once an hour wrangler loads the whole version list of itself (about 16 MB, not compressed) only to say "update available".
 # Its own cache file says when it asked last: mark it as fresh.
 node -e 'const fs=require("fs"),p=require("path"),d=p.join(require("os").tmpdir(),"update-check"),f=p.join(d,"wrangler-latest.json");fs.mkdirSync(d,{recursive:true});let latest="0.0.0";try{latest=JSON.parse(fs.readFileSync(f,"utf8")).latest}catch{}fs.writeFileSync(f,JSON.stringify({latest,lastUpdate:Date.now()}))'
-WRANGLER_SEND_METRICS=false wrangler deploy
+command -v wrangler >/dev/null || wrangler() { node "$APPDATA/npm/node_modules/wrangler/bin/wrangler.js" "$@"; }
+WRANGLER_SEND_METRICS=false CI=1 wrangler deploy
 python check.py
