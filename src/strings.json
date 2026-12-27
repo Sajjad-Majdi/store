@@ -52,6 +52,8 @@
  "votes_one":{"fa": "یک رأی", "en": "1 rating"},
  "votes_many":{"fa": "{n} رأی", "en": "{n} ratings"},
  "rated":{"fa": "امتیاز {n} از ۵", "en": "Rated {n} out of 5"},
+ "loads_one":{"fa": "یک دانلود", "en": "1 download"},
+ "loads_many":{"fa": "{n} دانلود", "en": "{n} downloads"},
  "your_rate":{"fa": "رأی شما {n}", "en": "Your rating: {n}"},
  "undo":{"fa": "پس گرفتن رأی", "en": "Take back"},
  "rate_fail":{"fa": "رأی ثبت نشد", "en": "Your rating was not saved"},

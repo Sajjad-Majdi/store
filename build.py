@@ -179,7 +179,7 @@ def card(a, lang, r, n):
     return (f'<li class="card" data-id="{a["id"]}" data-g="{a["group"]}" data-s="{a["platform"]}" data-d="{a["date"]}" style="--n:{n}"><a href="{a["id"]}/">'
             f'<span class="stage">{box(a, r, sticker)}</span><span class="label"><strong>{bdi(loc(a["name"][lang], lang))}</strong>'
             f'<span class="line">{esc(loc(a["line"][lang], lang))}</span><time class="when" datetime="{a["date"]}">{date(a["date"], lang)}</time>'
-            f'<span class="tag">{svg(a["platform"], a["platform"])}<span>{esc(STR[a["platform"]][lang])}</span><b>{size(a["bytes"], lang)}</b></span><span class="sr rated"></span></span></a></li>')
+            f'<span class="tag">{svg(a["platform"], a["platform"])}<span>{esc(STR[a["platform"]][lang])}</span><b>{size(a["bytes"], lang)}</b><span class="loads" hidden>{svg("down")}<b aria-hidden="true"></b><span class="sr"></span></span></span><span class="sr rated"></span></span></a></li>')
 
 
 def home_page(lang):
@@ -199,7 +199,7 @@ def home_page(lang):
               "l": [a["line"]["fa"], a["line"]["en"]] + [g["name"][x] for g in DATA["groups"] if g["id"] == a["group"] for x in ("fa", "en")],
               "a": a["about"]["fa"] + a["about"]["en"]} for a in APPS]
     ix = json.dumps(index, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-    st = json.dumps({k: STR[k][lang] for k in ("count_one", "count_many", "none", "rated")}, ensure_ascii=False).replace("<", "\\u003c")
+    st = json.dumps({k: STR[k][lang] for k in ("count_one", "count_many", "none", "rated", "loads_one", "loads_many")}, ensure_ascii=False).replace("<", "\\u003c")
     return head(lang, r, f'{NAME} | {STR["home_desc"][lang]}', STR["home_desc"][lang], "", "og.jpg") + f'''<body class="home">
 {awning(lang, r, "./", "en/" if lang == "fa" else "../", True)}<main>
 <div class="counter">
@@ -245,7 +245,7 @@ def app_page(a, lang):
 <div class="stars">{stars}</div>
 <p class="mineline" hidden><span class="t" role="status"></span><button type="button" class="undo" data-unrate>{t("undo")}</button></p></fieldset>
 '''
-    st = json.dumps({k: STR[k][lang] for k in ("star_one", "star_many", "votes_one", "votes_many", "rated", "your_rate", "undo", "rate_fail", "rate_limit", "retry")}, ensure_ascii=False).replace("<", "\\u003c")
+    st = json.dumps({k: STR[k][lang] for k in ("star_one", "star_many", "votes_one", "votes_many", "loads_one", "loads_many", "rated", "your_rate", "undo", "rate_fail", "rate_limit", "retry")}, ensure_ascii=False).replace("<", "\\u003c")
     about = "".join(f"<p>{L(x)}</p>" for x in a["about"][lang])
     news = "".join(f"<li>{L(x)}</li>" for x in a["news"][lang])
     news_html = f'<section class="news"><h2>{esc(STR["news"][lang].replace("{v}", ver))}</h2><ul>{news}</ul></section>' if news else ""
@@ -258,7 +258,7 @@ def app_page(a, lang):
 <div class="stage big">{box(a, r)}</div>
 <div class="pitch"><h1><span class="nm">{bdi(name)}</span></h1>
 <p class="lead">{L(a["line"][lang])}</p>
-<p class="edition"><span>{t("version")} <bdi dir="ltr">{ver}</bdi></span><time datetime="{a["date"]}">{date(a["date"], lang)}</time></p>
+<p class="edition"><span>{t("version")} <bdi dir="ltr">{ver}</bdi></span><time datetime="{a["date"]}">{date(a["date"], lang)}</time><span class="loads" hidden></span></p>
 {note}
 <div class="have" data-f hidden data-v="{esc(a["version"])}" data-update="{t("update")}"><div class="is-older"><strong>{t("newer")}</strong><p class="vs"><span>{t("yours")} <b><bdi class="mine" dir="ltr"></bdi></b></span>{svg("next", "flip")}<span>{t("ours")} <b><bdi dir="ltr">{ver}</bdi></b></span></p></div><div class="is-latest"><strong>{svg("check")}{t("latest")}</strong></div></div>
 <p class="only {s}" data-f>{svg(s, s)}<span>{t("only_" + s)}</span></p>

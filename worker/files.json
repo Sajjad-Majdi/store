@@ -49,6 +49,25 @@
   "nevis": "https://sajjad-store.ource--ode.workers.dev/get/Nevis-1.0.0-android-arm64-v8a.apk",
   "analyzer": "https://sajjad-store.ource--ode.workers.dev/get/Analyzer-1.0.0.apk"
  },
+ "names": {
+  "rusttaskbar-#-setup.exe": "rust-taskbar",
+  "rustfileexplorer-#-setup.exe": "rust-file-explorer",
+  "rusttaskmanager-#-setup.exe": "rust-task-manager",
+  "everythingsearch-#-setup.exe": "everything-search",
+  "rdm-setup-#.exe": "rdm",
+  "rplayer-#-setup.exe": "rplayer",
+  "squish_#_x64-setup.exe": "squish-windows",
+  "goya-#-setup.exe": "goya",
+  "lumenkeep-#.apk": "lumen-keep",
+  "better-adobe-connect-#.apk": "better-adobe-connect",
+  "nimkat-#.apk": "better-adobe-connect",
+  "facet-files-#.apk": "facet-files",
+  "squish-#.apk": "squish-android",
+  "hamyar-#.apk": "hamyar",
+  "phoneclaw-#.apk": "phoneclaw",
+  "nevis-#-android-arm64-v8a.apk": "nevis",
+  "analyzer-#.apk": "analyzer"
+ },
  "alias": {
   "nimkat": "better-adobe-connect"
  }

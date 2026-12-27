@@ -3,5 +3,7 @@
   "main": "worker/worker.js",
   "compatibility_date": "2026-09-01",
   "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/get/*", "/ratings", "/rate"], "not_found_handling": "404-page" },
-  "d1_databases": [{ "binding": "VOTES", "database_name": "sajjad-store-votes", "database_id": "518721c1-7a7f-40fe-9b66-e7d18707e1e7" }]
+  "d1_databases": [{ "binding": "VOTES", "database_name": "sajjad-store-votes", "database_id": "518721c1-7a7f-40fe-9b66-e7d18707e1e7" },
+    // the download counter of the /dl mirror: only read here
+    { "binding": "STATS", "database_name": "site-stats", "database_id": "d99e1361-ae0d-43d3-b918-2808ddb2d1c4" }]
 }

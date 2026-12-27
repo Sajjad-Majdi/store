@@ -1,6 +1,7 @@
-// Star ratings. GET /ratings gives { app: [votes, sum of stars] }, POST /rate { app, stars 0..5, device } sets, changes or (0) takes back one vote.
+// Star ratings. GET /ratings gives { app: [votes, sum of stars, downloads] }, POST /rate { app, stars 0..5, device } sets, changes or (0) takes back one vote.
 // Kept: one row per app and device (a hash, other for every app) and a counter per network, app and day under a hash whose random salt
 // is thrown away with the day. No address, no name, no cookie.
+import { downloads } from './downloads.js';
 import { alias, newest } from './files.json';
 
 const PAGES = 'https://sajjad-majdi.github.io';
@@ -16,7 +17,7 @@ export async function ratings(request, env) {
   try {
     if (pathname === '/ratings') {
       if (request.method !== 'GET') return say(405, { error: 'method' }, { allow: 'GET' });
-      if (!held || Date.now() - held.at > FRESH * 1000) held = { at: Date.now(), all: await all(env.VOTES) };
+      if (!held || Date.now() - held.at > FRESH * 1000) held = { at: Date.now(), all: await all(env) };
       return say(200, held.all, { 'cache-control': `public, max-age=${FRESH}` });
     }
     if (request.method !== 'POST') return say(405, { error: 'method' }, { allow: 'POST' });
@@ -50,9 +51,11 @@ async function body(request) {
   return text + decoder.decode();
 }
 
-async function all(db) {
-  const { results } = await db.prepare('SELECT app, COUNT(*) AS n, SUM(stars) AS s FROM votes GROUP BY app').all();
-  return Object.fromEntries(results.filter((r) => Object.hasOwn(newest, r.app)).map((r) => [r.app, [r.n, r.s]]));
+async function all(env) {
+  const [{ results }, loads] = await Promise.all([env.VOTES.prepare('SELECT app, COUNT(*) AS n, SUM(stars) AS s FROM votes GROUP BY app').all(), downloads(env)]);
+  const out = Object.fromEntries(results.filter((r) => Object.hasOwn(newest, r.app)).map((r) => [r.app, [r.n, r.s, 0]]));
+  for (const id in loads) if (Object.hasOwn(newest, id)) (out[id] ??= [0, 0, 0])[2] = loads[id];
+  return out;
 }
 
 // The id an app started with: its votes are hashed with it, so that nobody can vote a second time under the new one.

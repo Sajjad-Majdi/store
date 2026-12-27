@@ -881,6 +881,9 @@
   {
    "id": "better-adobe-connect",
    "alias": "nimkat",
+   "earlier": [
+    "Nimkat-1.9.0.apk"
+   ],
    "platform": "android",
    "group": "work",
    "name": {

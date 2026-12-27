@@ -2,13 +2,14 @@
 // Only the names in files.json exist, each with its fixed release address. Nothing from the request goes into an address.
 // /get/<app id> always leads to the newest file of an app, so a shared link never gets old.
 import { files, newest } from './files.json';
+import { count } from './downloads.js';
 import { ratings } from './ratings.js';
 
 const TYPE = { apk: 'application/vnd.android.package-archive', exe: 'application/vnd.microsoft.portable-executable' };
 
 export default {
-  async fetch(request, env) {
-    const { pathname } = new URL(request.url);
+  async fetch(request, env, ctx) {
+    const { pathname, search } = new URL(request.url);
     if (pathname === '/ratings' || pathname === '/rate') return ratings(request, env);
     if (!pathname.startsWith('/get/')) return env.ASSETS.fetch(request);
     const name = pathname.slice(5);
@@ -16,7 +17,7 @@ export default {
     if (!app && !Object.hasOwn(files, name)) return text('Not found', 404);
     if (request.method !== 'GET' && request.method !== 'HEAD') return text('Method not allowed', 405, { allow: 'GET, HEAD' });
 
-    if (app) return new Response(null, { status: 302, headers: { location: newest[name], 'cache-control': 'no-cache' } });
+    if (app) return new Response(null, { status: 302, headers: { location: newest[name] + (search === '?update' ? search : ''), 'cache-control': 'no-cache' } });
 
     const file = files[name];
     const headers = new Headers({
@@ -47,6 +48,7 @@ export default {
       return text('The file is not reachable now. Try again.', 502);
     }
     for (const h of ['content-length', 'content-range']) if (from.headers.has(h)) headers.set(h, from.headers.get(h));
+    count(request, env, ctx, name, from.status);
     return new Response(from.body, { status: from.status, headers });
   }
 };

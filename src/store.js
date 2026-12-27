@@ -25,6 +25,10 @@ if (mine.nimkat) { mine["better-adobe-connect"] ??= mine.nimkat; delete mine.nim
 const own = obj((() => { try { return JSON.parse(store("own")); } catch { return null; } })());   // fresh answers to own votes; the list is up to a minute old
 const good = r => Array.isArray(r) && Number.isInteger(r[0]) && Number.isInteger(r[1]) && r[0] > 0 && r[1] >= r[0] && r[1] <= 5 * r[0];
 for (const id in mine) if (![1, 2, 3, 4, 5].includes(mine[id])) delete mine[id];
+const loads = id => { const n = rates[id]?.[2]; return Number.isInteger(n) && n > 0 ? n : 0; };
+// 1240 is written 1.2K, in Persian ۱٫۲ هزار: never more than there were
+const short = n => { if (n < 1000) return digits(n); const m = n >= 1e6, v = Math.floor(n / (m ? 1e5 : 100)) / 10, fa = H.lang === "fa"; return digits(v >= 100 ? Math.floor(v) : v).replace(".", fa ? "٫" : ".") + (fa ? (m ? " میلیون" : " هزار") : m ? "M" : "K"); };
+const loaded = n => n === 1 ? text("loads_one") : fill("loads_many", short(n));
 const mean = r => { const s = (r[1] / r[0]).toFixed(1); return H.lang === "fa" ? digits(s).replace(".", "٫") : s; };
 // The order stands still during a visit: it uses the ratings known when the first shelf was drawn. A few votes count little (5 votes of 3.5 are added).
 let rank = disk("rates"), drawn = false;
@@ -39,10 +43,20 @@ function stickers() {
     const r = rates[c.dataset.id], s = $(".sticker", c), on = good(r), was = s.hidden;
     if (on) { $("b", s).textContent = mean(r); $(".rated", c).textContent = fill("rated", mean(r)); }
     s.hidden = !on;
+    const n = loads(c.dataset.id), l = $(".loads", c), hid = l.hidden;
+    if (n) { $("b", l).textContent = short(n); $(".sr", l).textContent = loaded(n); }
+    l.hidden = !n;
+    if (n && hid) move(l, [{opacity: 0, transform: "translateY(5px)"}, {opacity: 1, transform: "none"}], 320);
     if (on && was) move(s, [{transform: "scale(0) rotate(-60deg)"}, {transform: "none"}], 420);
   }
 }
+function loadsNow(quiet) {
+  const l = $(".edition .loads"), n = live && loads(D.body.dataset.id); if (!l || !n) return;
+  const was = l.hidden; l.textContent = loaded(n); l.hidden = false;
+  if (was && !quiet) move(l, [{opacity: 0, transform: "translateY(7px)"}, {opacity: 1, transform: "none"}], 320);
+}
 function starsNow(quiet) {
+  loadsNow(quiet);
   const box = $(".rate"); if (!box || !live) return;
   const id = D.body.dataset.id, r = rates[id], v = want[id] ?? mine[id] ?? 0, bad = trouble[id];
   const draw = () => {
@@ -79,7 +93,7 @@ async function vote(id, v) {
       if (!r.ok) throw r.status;
       const {rating} = await r.json();
       if (!Array.isArray(rating)) throw 0;
-      rates[id] = rating; own[id] = {t: Date.now(), r: rating}; store("own", JSON.stringify(own));
+      rating[2] = loads(id); rates[id] = rating; own[id] = {t: Date.now(), r: rating}; store("own", JSON.stringify(own));
       if (sent) mine[id] = sent; else delete mine[id];
       const kept = obj(disk("votes"));        // another tab may have added votes since this one opened
       if (sent) kept[id] = sent; else delete kept[id];
@@ -181,7 +195,7 @@ function apply(quiet) {
   if (!quiet) for (const c of cards) if (!ok(c) && old.has(c)) ghost(c, c.getBoundingClientRect());
   const score = c => found?.get(c.dataset.id) || 0, place = c => +c.style.getPropertyValue("--n");
   const lead = H.dataset.lead, one = !!list.sort && list.sys === "all";
-  const cmp = (a, b) => (list.sort ? b.dataset.d.localeCompare(a.dataset.d) : 0) || score(b) - score(a) || (b.dataset.s === lead) - (a.dataset.s === lead) || (list.sort ? 0 : weight(b.dataset.id) - weight(a.dataset.id)) || place(a) - place(b);
+  const cmp = (a, b) => (list.sort ? b.dataset.d.localeCompare(a.dataset.d) : 0) || score(b) - score(a) || (b.dataset.s === lead) - (a.dataset.s === lead) || (list.sort ? 0 : weight(b.dataset.id) - weight(a.dataset.id) || (rank?.[b.dataset.id]?.[2] || 0) - (rank?.[a.dataset.id]?.[2] || 0)) || place(a) - place(b);
   let n = 0;
   const best = new Map();
   for (const s of secs) {
@@ -481,7 +495,7 @@ W.rated?.then(all => {
   if (obj(all) !== all) return H.classList.remove("wait");
   rates = all; live = true;
   // The Worker may hold its list for a minute and the browser for one more.
-  for (const id in own) if (Date.now() - own[id]?.t < 13e4) rates[id] = own[id].r; else delete own[id];
+  for (const id in own) if (Date.now() - own[id]?.t < 13e4) rates[id] = [own[id].r[0], own[id].r[1], loads(id)]; else delete own[id];
   disk("rates", rates);
   const wait = H.classList.contains("wait");
   if (!drawn || wait) rank = {...rates};
