@@ -209,19 +209,17 @@
   {
    "id": "nimkat",
    "platform": "android",
-   "name": "Nimkat for Adobe Connect",
-   "version": "1.9.0",
+   "name": "Better Adobe Connect",
+   "version": "1.9.1",
    "date": "2026-12-27",
-   "bytes": 364023,
-   "sha256": "ca6b9ca436728499a87583f4d173286dc7f1448a00ce1e3d39b1375d3f578663",
+   "bytes": 368595,
+   "sha256": "e63c6b06add11c66f692ff6fdd40315272ddad4095717863428206def6ab1662",
    "news": {
     "fa": [
-     "نام و آیکون تازه",
      "خبر نسخه‌ی تازه و به‌روزرسانی از داخل برنامه",
      "صفحه‌ی درباره‌ی برنامه"
     ],
     "en": [
-     "New name and icon",
      "News of a newer version and updating inside the app",
      "An about page"
     ]
