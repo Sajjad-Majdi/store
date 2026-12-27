@@ -249,6 +249,27 @@
    "page": "https://sajjad-majdi.github.io/store/better-adobe-connect/"
   },
   {
+   "id": "better-adobe-connect-chrome",
+   "platform": "windows",
+   "name": "Better Adobe Connect",
+   "version": "1.9.1",
+   "date": "2026-12-27",
+   "bytes": 196158,
+   "sha256": "e91eea237dd587495da23e2963f4b8ab90cff00dda6fcd1013ffb7473af792b9",
+   "news": {
+    "fa": [
+     "سایت کلاس با یک لمس اضافه می‌شود",
+     "خبر نسخه‌ی تازه داخل افزونه"
+    ],
+    "en": [
+     "Your class site is added with one tap",
+     "News of a newer version inside the extension"
+    ]
+   },
+   "get": "https://sajjad-store.ource--ode.workers.dev/get/better-adobe-connect-chrome",
+   "page": "https://sajjad-majdi.github.io/store/better-adobe-connect-chrome/"
+  },
+  {
    "id": "facet-files",
    "platform": "android",
    "name": "Facet Files",
