@@ -9,11 +9,12 @@ def one(a):
     try:
         r = urllib.request.Request(a['url'], method='HEAD', headers={'User-Agent': 'SajjadStoreCheck-bot/1'})
         with urllib.request.urlopen(r, timeout=40) as h:
-            size, kind = int(h.headers['content-length'] or 0), h.headers['content-type'] or ''
-            bad = [] if size == a['bytes'] else [f'size {size}, wanted {a["bytes"]}']
+            # the mirror of the small files does not tell the size on HEAD
+            size, kind = h.headers['content-length'], h.headers['content-type'] or ''
+            bad = [] if size in (None, '0', str(a['bytes'])) else [f'size {size}, wanted {a["bytes"]}']
             if 'html' in kind: bad.append(kind)
             if a['file'] not in (h.headers['content-disposition'] or h.url): bad.append('another name')
-            return a['id'], f'{h.status} {size} {kind}', bad
+            return a['id'], f'{h.status} {size or "size not told"} {kind}', bad
     except Exception as e:
         return a['id'], '', [repr(e)]
 
