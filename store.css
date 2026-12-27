@@ -215,13 +215,8 @@ kbd{display:none;font:700 14px/26px ui-monospace,Consolas,monospace;width:28px;t
 .news li:nth-child(even)::before{background:var(--board)}
 .links{display:flex;flex-wrap:wrap;gap:12px}
 .receipt{align-self:start;padding:20px 20px 30px;background:var(--raise);-webkit-mask:linear-gradient(#000 0 0) 0 8px/100% calc(100% - 15.5px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 0 100%/16px 8px repeat-x,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 0 0/16px 8px repeat-x;mask:linear-gradient(#000 0 0) 0 8px/100% calc(100% - 15.5px) no-repeat,conic-gradient(from -45deg at 50% 100%,#000 90deg,#0000 0) 0 100%/16px 8px repeat-x,conic-gradient(from 135deg at 50% 0,#000 90deg,#0000 0) 0 0/16px 8px repeat-x}
-.receipt dl>div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:2px dotted var(--line)}
+.receipt dl>div{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:2px dotted var(--line)}.receipt dl>div:last-child{border:0}
 .receipt dt{color:var(--soft);flex:none}.receipt dd{font-weight:700;text-align:end}
-.hash{display:grid;gap:4px;width:100%;margin-top:18px;padding:6px;font-size:14px;font-weight:650;border-radius:10px;transition:transform .25s var(--spring)}
-.bars{width:100%;height:46px;fill:var(--ink)}
-.sha{display:grid;gap:12px;justify-items:center;padding-top:10px}
-.sha code{font:500 14px/1.7 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;text-align:center;user-select:all}
-.receipt .btn2{background:var(--wall)}
 
 /* enlarged picture */
 .view{width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:none;overflow:hidden;color:var(--ink)}
@@ -236,7 +231,7 @@ kbd{display:none;font:700 14px/26px ui-monospace,Consolas,monospace;width:28px;t
 .view .x{top:12px;inset-inline-end:14px}.view .p,.view .n{top:calc(50% - 23px);display:none}.view .p{inset-inline-start:16px}.view .n{inset-inline-end:16px}
 
 /* press and hover */
-.knob:active,.chips button:active,.seg button:active,.btn2:active,.round:active,.clear:active,.hash:active,.help summary:active,.undo:active{transform:scale(.94)}
+.knob:active,.chips button:active,.seg button:active,.btn2:active,.round:active,.clear:active,.help summary:active,.undo:active{transform:scale(.94)}
 .strip a:active{transform:scale(.97)}
 .card a:active .box{transform:rotateY(8deg) scale(.95)}
 @media (hover:hover){
@@ -254,7 +249,7 @@ kbd{display:block}
 .stars label:hover{transform:translateY(-3px) scale(1.06)}.stars label:not(.on):has(~label:hover) .bg,.stars label:not(.on):hover .bg{stroke:var(--red);transform:scale(1.06)}.undo:hover{text-underline-offset:8px}.stars label:active{transform:scale(.86)}
 .get:hover .arrow{animation:bob .7s var(--ease) infinite alternate}
 .strip a:hover{transform:translateY(-5px)}
-.hash:hover .bars{transform:scaleY(1.12)}.bars{transition:transform .3s var(--spring)}
+
 .view .p,.view .n{display:grid}
 .knob:active,.chips button:active,.seg button:active,.btn2:active,.round:active:not(:disabled){transform:scale(.94)}
 .get:active{transform:translateY(5px)}
