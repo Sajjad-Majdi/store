@@ -1,0 +1,1494 @@
+{
+ "groups": [
+  {
+   "id": "files",
+   "name": {
+    "fa": "فایل و دانلود",
+    "en": "Files and downloads"
+   }
+  },
+  {
+   "id": "media",
+   "name": {
+    "fa": "عکس و ویدیو",
+    "en": "Photos and video"
+   }
+  },
+  {
+   "id": "voice",
+   "name": {
+    "fa": "صدا و دستیار",
+    "en": "Voice and assistants"
+   }
+  },
+  {
+   "id": "system",
+   "name": {
+    "fa": "ابزار ویندوز",
+    "en": "Windows tools"
+   }
+  },
+  {
+   "id": "work",
+   "name": {
+    "fa": "یادداشت و کار",
+    "en": "Notes and work"
+   }
+  }
+ ],
+ "apps": [
+  {
+   "id": "rust-taskbar",
+   "platform": "windows",
+   "group": "system",
+   "name": {
+    "fa": "Rust Taskbar",
+    "en": "Rust Taskbar"
+   },
+   "line": {
+    "fa": "نوار وظیفه و منوی استارت تازه برای ویندوز",
+    "en": "A new taskbar and Start menu for Windows"
+   },
+   "about": {
+    "fa": [
+     "جای نوار وظیفه و منوی استارت ویندوز را می‌گیرد",
+     "برنامه‌ها و فایل‌ها و تنظیمات و پنجره‌های باز با یک جستجو پیدا می‌شوند",
+     "نوار شیشه‌ای رنگ خودش را با چیزی که پشت آن است هماهنگ می‌کند",
+     "اگر برنامه بسته شود خودش دوباره باز می‌شود"
+    ],
+    "en": [
+     "It takes the place of the Windows taskbar and Start menu",
+     "One search finds apps, files, settings and open windows",
+     "The glass bar matches its colour to what lies behind it",
+     "If the app crashes it comes back by itself"
+    ]
+   },
+   "words": [
+    "taskbar",
+    "start menu",
+    "launcher",
+    "راست تسکبار",
+    "تسک بار",
+    "تسکبار",
+    "نوار وظیفه",
+    "منوی استارت",
+    "استارت",
+    "نوار پایین"
+   ],
+   "needs": {
+    "fa": "ویندوز ۱۰ یا ۱۱ نسخه‌ی ۶۴ بیتی",
+    "en": "Windows 10 or 11, 64-bit"
+   },
+   "version": "0.6.0",
+   "date": "2026-12-26",
+   "bytes": 4480530,
+   "sha256": "4b81b1ceeb8a3ec3de7098fd250e4398d870c3f672ea2aac4d58af56454c4f93",
+   "file": "RustTaskbar-0.6.0-setup.exe",
+   "url": "https://sajjad-majdi.ource--ode.workers.dev/dl/RustTaskbar-0.6.0-setup.exe",
+   "news": {
+    "fa": [
+     "منوی استارت تازه با فایل‌های اخیر و گروه‌های دلخواه",
+     "ظاهر شیشه‌ای تازه برای نوار",
+     "فهرست کلیپ‌بورد با کلید Win+V همراه جستجو",
+     "جابه‌جایی بین پنجره‌ها با تصویر زنده در Alt+Tab",
+     "روی ویندوز ۱۰ هم اجرا می‌شود"
+    ],
+    "en": [
+     "New Start menu with recent files and groups of favourites",
+     "New glass look for the bar",
+     "Clipboard list on Win+V with search",
+     "Alt+Tab with live windows",
+     "Runs on Windows 10 too"
+    ]
+   },
+   "note": null,
+   "icon": "icons/taskbar.webp",
+   "colors": [
+    "#3E7FD6",
+    "#8CC4FF"
+   ],
+   "shots": [
+    {
+     "src": "shots/taskbar-settings-dark.webp",
+     "w": 960,
+     "h": 788,
+     "alt": {
+      "fa": "تنظیمات در منوی استارت با تم تیره",
+      "en": "Settings in the Start menu, dark theme"
+     }
+    },
+    {
+     "src": "shots/taskbar-settings-light.webp",
+     "w": 960,
+     "h": 788,
+     "alt": {
+      "fa": "تنظیمات در منوی استارت با تم روشن",
+      "en": "Settings in the Start menu, light theme"
+     }
+    }
+   ],
+   "code": "https://github.com/Sajjad-Majdi/rust-taskbar",
+   "twin": null,
+   "upgrade": true,
+   "github": "https://github.com/Sajjad-Majdi/rust-taskbar/releases/download/v0.6.0/RustTaskbar-0.6.0-setup.exe"
+  },
+  {
+   "id": "rust-file-explorer",
+   "platform": "windows",
+   "group": "files",
+   "name": {
+    "fa": "Rust File Explorer",
+    "en": "Rust File Explorer"
+   },
+   "line": {
+    "fa": "مدیر فایل سریع به جای فایل اکسپلورر ویندوز",
+    "en": "A fast file manager in place of Windows File Explorer"
+   },
+   "about": {
+    "fa": [
+     "جستجو هم‌زمان با تایپ همه‌ی کامپیوتر را می‌گردد",
+     "تب و نمای دوتایی و صف کپی با توقف و بازگردانی دارد",
+     "فایل‌های فشرده را بدون برنامه‌ی دیگری باز می‌کند",
+     "گوشی وصل‌شده با کابل را کنار درایوها نشان می‌دهد"
+    ],
+    "en": [
+     "Search covers the whole PC as you type",
+     "It has tabs, split view and a copy queue with pause and undo",
+     "It opens archives without another app",
+     "A phone on a cable shows beside the drives"
+    ]
+   },
+   "words": [
+    "explorer",
+    "file manager",
+    "راست فایل اکسپلورر",
+    "فایل اکسپلورر",
+    "اکسپلورر",
+    "مدیر فایل",
+    "پوشه",
+    "فایل منیجر",
+    "rar",
+    "zip",
+    "winrar"
+   ],
+   "needs": {
+    "fa": "ویندوز ۱۰ یا ۱۱ نسخه‌ی ۶۴ بیتی",
+    "en": "Windows 10 or 11, 64-bit"
+   },
+   "version": "2.7.0",
+   "date": "2026-12-25",
+   "bytes": 5615307,
+   "sha256": "abda3585c38558e2342d8afba5fddf5d82e37d84005819c03c4af47d047f8351",
+   "file": "RustFileExplorer-2.7.0-setup.exe",
+   "url": "https://sajjad-majdi.ource--ode.workers.dev/dl/RustFileExplorer-2.7.0-setup.exe",
+   "news": {
+    "fa": [
+     "پهنا و ترتیب ستون‌ها با کشیدن عوض می‌شود",
+     "موسیقی و ویدیو و عکس ستون‌های خودشان را دارند",
+     "عکس‌ها به شکل نمایش تمام‌صفحه پخش می‌شوند",
+     "کپی از گوشی سریع‌تر شروع می‌شود",
+     "به‌روزرسانی‌ها امضای دیجیتال دارند"
+    ],
+    "en": [
+     "Drag column edges and titles to resize and move them",
+     "Music, videos and pictures have their own columns",
+     "Full-screen slideshow for pictures",
+     "Copies from a phone start sooner",
+     "Updates are signed"
+    ]
+   },
+   "note": {
+    "fa": "نصب‌کننده برای جستجو برنامه‌ی رایگان Everything را هم در صورت نیاز نصب می‌کند",
+    "en": "For search the setup also installs the free app Everything when it is missing"
+   },
+   "icon": "icons/rfe.webp",
+   "colors": [
+    "#E0A03C",
+    "#5BA8FF"
+   ],
+   "shots": [
+    {
+     "src": "shots/rfe-thispc.webp",
+     "w": 1280,
+     "h": 800,
+     "alt": {
+      "fa": "صفحه‌ی این کامپیوتر",
+      "en": "This PC page"
+     }
+    },
+    {
+     "src": "shots/rfe-settings.webp",
+     "w": 1280,
+     "h": 800,
+     "alt": {
+      "fa": "تنظیمات",
+      "en": "Settings"
+     }
+    }
+   ],
+   "code": "https://github.com/Sajjad-Majdi/rust-file-explorer",
+   "twin": null,
+   "upgrade": true,
+   "github": "https://github.com/Sajjad-Majdi/rust-file-explorer/releases/download/v2.7.0/RustFileExplorer-2.7.0-setup.exe"
+  },
+  {
+   "id": "rust-task-manager",
+   "platform": "windows",
+   "group": "system",
+   "name": {
+    "fa": "Rust Task Manager",
+    "en": "Rust Task Manager"
+   },
+   "line": {
+    "fa": "نشان می‌دهد چه چیزی کامپیوتر را کند کرده است",
+    "en": "Shows what slows the PC down"
+   },
+   "about": {
+    "fa": [
+     "برنامه‌ها را به ترتیب اثر واقعی روی سیستم نشان می‌دهد",
+     "برنامه‌ی هنگ‌کرده یا پرمصرف بالای فهرست می‌آید",
+     "برای هر برنامه دلیل اجرای آن را توضیح می‌دهد"
+    ],
+    "en": [
+     "Apps are listed by their real impact on the PC",
+     "A frozen or heavy app comes to the top",
+     "Every app shows why it is running"
+    ]
+   },
+   "words": [
+    "task manager",
+    "process",
+    "راست تسک منیجر",
+    "تسک منیجر",
+    "مدیر وظایف",
+    "پردازش",
+    "رم",
+    "cpu",
+    "ram",
+    "هنگ",
+    "کندی"
+   ],
+   "needs": {
+    "fa": "ویندوز ۱۰ یا ۱۱ نسخه‌ی ۶۴ بیتی",
+    "en": "Windows 10 or 11, 64-bit"
+   },
+   "version": "0.2.12",
+   "date": "2026-12-25",
+   "bytes": 1108228,
+   "sha256": "35e485df0755d0898e30f08dc899d2328cf340d86cb1973ce36f8e5063c0afa9",
+   "file": "RustTaskManager-0.2.12-setup.exe",
+   "url": "https://sajjad-majdi.ource--ode.workers.dev/dl/RustTaskManager-0.2.12-setup.exe",
+   "news": {
+    "fa": [
+     "به‌روزرسانی‌ها امضای دیجیتال دارند",
+     "نصب امن‌تر شد"
+    ],
+    "en": [
+     "Updates are signed",
+     "Safer setup"
+    ]
+   },
+   "note": null,
+   "icon": "icons/rtm.webp",
+   "colors": [
+    "#3F8FE0",
+    "#4CCFC0"
+   ],
+   "shots": [
+    {
+     "src": "shots/rtm-processes.webp",
+     "w": 1180,
+     "h": 760,
+     "alt": {
+      "fa": "فهرست برنامه‌ها به ترتیب اثر",
+      "en": "Apps sorted by impact"
+     }
+    },
+    {
+     "src": "shots/rtm-whatis.webp",
+     "w": 1180,
+     "h": 760,
+     "alt": {
+      "fa": "توضیح ساده‌ی یک برنامه",
+      "en": "A plain explanation of an app"
+     }
+    },
+    {
+     "src": "shots/rtm-perf.webp",
+     "w": 1180,
+     "h": 760,
+     "alt": {
+      "fa": "صفحه‌ی کارایی پردازنده",
+      "en": "CPU performance page"
+     }
+    }
+   ],
+   "code": "https://github.com/Sajjad-Majdi/rust-task-manager",
+   "twin": null,
+   "upgrade": true,
+   "github": "https://github.com/Sajjad-Majdi/rust-task-manager/releases/download/v0.2.12/RustTaskManager-0.2.12-setup.exe"
+  },
+  {
+   "id": "everything-search",
+   "platform": "windows",
+   "group": "system",
+   "name": {
+    "fa": "Everything Search",
+    "en": "Everything Search"
+   },
+   "line": {
+    "fa": "جستجوی سریع و تقویم شمسی برای ویندوز",
+    "en": "Quick search and a Persian calendar for Windows"
+   },
+   "about": {
+    "fa": [
+     "با کلید Win+F برنامه‌ها و فایل‌ها و تنظیمات ویندوز را پیدا می‌کند",
+     "ساعت و تاریخ شمسی را کنار نوار وظیفه نشان می‌دهد",
+     "با کلیک روی ساعت تقویم و مناسبت‌ها باز می‌شوند"
+    ],
+    "en": [
+     "Win+F finds apps, files and Windows settings",
+     "It shows the time and the Persian date in the taskbar",
+     "A click on the clock opens the calendar with its occasions"
+    ]
+   },
+   "words": [
+    "search",
+    "calendar",
+    "clock",
+    "jalali",
+    "shamsi",
+    "اوریتینگ سرچ",
+    "اوری تینگ",
+    "سرچ",
+    "جستجو",
+    "تقویم",
+    "شمسی",
+    "ساعت",
+    "مناسبت",
+    "تعطیلات"
+   ],
+   "needs": {
+    "fa": "ویندوز ۱۰ یا ۱۱ نسخه‌ی ۶۴ بیتی",
+    "en": "Windows 10 or 11, 64-bit"
+   },
+   "version": "0.2.4",
+   "date": "2026-12-25",
+   "bytes": 3309770,
+   "sha256": "14a89425b0910f811cfeba5f64aa7277eb4489a15e046af0cb364e7864285d7d",
+   "file": "EverythingSearch-0.2.4-setup.exe",
+   "url": "https://sajjad-majdi.ource--ode.workers.dev/dl/EverythingSearch-0.2.4-setup.exe",
+   "news": {
+    "fa": [
+     "دوباره روی ویندوز ۱۰ باز می‌شود",
+     "آیکون تازه",
+     "به‌روزرسانی‌ها امضای دیجیتال دارند"
+    ],
+    "en": [
+     "Opens on Windows 10 again",
+     "New icon",
+     "Updates are signed"
+    ]
+   },
+   "note": {
+    "fa": "نصب‌کننده در صورت نیاز برنامه‌ی رایگان Everything را هم نصب می‌کند",
+    "en": "The setup also installs the free app Everything when it is missing"
+   },
+   "icon": "icons/everything-search.webp",
+   "colors": [
+    "#E08A3C",
+    "#F2C35A"
+   ],
+   "shots": [],
+   "code": "https://github.com/Sajjad-Majdi/everything-search",
+   "twin": null,
+   "upgrade": true,
+   "github": "https://github.com/Sajjad-Majdi/everything-search/releases/download/v0.2.4/EverythingSearch-0.2.4-setup.exe"
+  },
+  {
+   "id": "rdm",
+   "platform": "windows",
+   "group": "files",
+   "name": {
+    "fa": "RDM",
+    "en": "RDM"
+   },
+   "line": {
+    "fa": "مدیر دانلود سریع با افزونه‌ی کروم و اج",
+    "en": "A fast download manager with a Chrome and Edge extension"
+   },
+   "about": {
+    "fa": [
+     "هر فایل را با حداکثر ۳۲ اتصال دانلود می‌کند",
+     "بعد از قطع اینترنت یا خاموش شدن کامپیوتر از همان جا ادامه می‌دهد",
+     "روی ویدیوی صفحه‌ها دکمه‌ی دانلود با همه‌ی کیفیت‌ها می‌گذارد",
+     "هر صف دانلود سرعت و ساعت کار خودش را دارد"
+    ],
+    "en": [
+     "It downloads each file with up to 32 connections",
+     "After a lost network or a restart it goes on from the same place",
+     "It puts a download button with every quality on videos of a page",
+     "Each queue has its own speed limit and hours"
+    ]
+   },
+   "words": [
+    "rust download manager",
+    "download manager",
+    "idm",
+    "آر دی ام",
+    "راست دانلود منیجر",
+    "دانلود منیجر",
+    "مدیر دانلود",
+    "دانلودر",
+    "دانلود ویدیو"
+   ],
+   "needs": {
+    "fa": "ویندوز ۱۰ یا ۱۱ نسخه‌ی ۶۴ بیتی",
+    "en": "Windows 10 or 11, 64-bit"
+   },
+   "version": "1.2.0",
+   "date": "2026-12-25",
+   "bytes": 2002527,
+   "sha256": "8b8341449b645ce8586d99a30ae0fc669bee5037ac5de4a0efc0f14d6a2df1c0",
+   "file": "RDM-Setup-1.2.0.exe",
+   "url": "https://sajjad-majdi.ource--ode.workers.dev/dl/RDM-Setup-1.2.0.exe",
+   "news": {
+    "fa": [
+     "هر صف یک دکمه برای شروع و توقف همه‌ی دانلودها دارد",
+     "آیکون کنار ساعت پیشرفت دانلود را نشان می‌دهد",
+     "رنگ افزونه با رنگ برنامه یکی می‌شود",
+     "دوباره روی ویندوز ۱۰ باز می‌شود"
+    ],
+    "en": [
+     "One button starts or stops a whole queue",
+     "The icon by the clock shows the progress",
+     "The extension takes the colour of the app",
+     "Opens on Windows 10 again"
+    ]
+   },
+   "note": {
+    "fa": "افزونه‌ی مرورگر از بخش تنظیمات برنامه یک بار اضافه می‌شود",
+    "en": "The browser extension is added once from the settings of the app"
+   },
+   "icon": "icons/rdm.webp",
+   "colors": [
+    "#4F9BEF",
+    "#4CC3CF"
+   ],
+   "shots": [
+    {
+     "src": "shots/rdm-queues.webp",
+     "w": 1040,
+     "h": 700,
+     "alt": {
+      "fa": "صف‌های دانلود",
+      "en": "Download queues"
+     }
+    },
+    {
+     "src": "shots/rdm-queue-settings.webp",
+     "w": 1040,
+     "h": 700,
+     "alt": {
+      "fa": "تنظیمات یک صف",
+      "en": "Settings of a queue"
+     }
+    },
+    {
+     "src": "shots/rdm-history.webp",
+     "w": 1040,
+     "h": 700,
+     "alt": {
+      "fa": "تاریخچه‌ی دانلودها",
+      "en": "Download history"
+     }
+    }
+   ],
+   "code": "https://github.com/Sajjad-Majdi/Rust-Download-Manager",
+   "twin": null,
+   "upgrade": true,
+   "github": "https://github.com/Sajjad-Majdi/Rust-Download-Manager/releases/download/v1.2.0/RDM-Setup-1.2.0.exe"
+  },
+  {
+   "id": "rplayer",
+   "platform": "windows",
+   "group": "media",
+   "name": {
+    "fa": "RPlayer",
+    "en": "RPlayer"
+   },
+   "line": {
+    "fa": "پخش‌کننده‌ی سبک فیلم و موسیقی با زیرنویس خودکار",
+    "en": "A light film and music player that finds subtitles"
+   },
+   "about": {
+    "fa": [
+     "هر فیلم از همان جایی که مانده بود ادامه پیدا می‌کند",
+     "زیرنویس را آنلاین پیدا و با صدای فیلم هماهنگ می‌کند",
+     "دو زیرنویس را هم‌زمان نشان می‌دهد",
+     "موسیقی صفحه‌ی خودش با متن آهنگ دارد"
+    ],
+    "en": [
+     "Every film goes on from where it was left",
+     "It finds subtitles online and times them to the sound",
+     "It shows two subtitles at once",
+     "Music has its own page with lyrics"
+    ]
+   },
+   "words": [
+    "video player",
+    "music player",
+    "subtitle",
+    "vlc",
+    "potplayer",
+    "kmplayer",
+    "آر پلیر",
+    "پلیر",
+    "پخش کننده",
+    "ویدیو",
+    "فیلم",
+    "زیرنویس",
+    "موزیک",
+    "آهنگ"
+   ],
+   "needs": {
+    "fa": "ویندوز ۱۰ یا ۱۱ نسخه‌ی ۶۴ بیتی",
+    "en": "Windows 10 or 11, 64-bit"
+   },
+   "version": "1.3.2",
+   "date": "2026-12-25",
+   "bytes": 908174,
+   "sha256": "978b3ada81c9fe8b67f960cc7169cb1ceeec7f2e5dca257703648198c257b0e2",
+   "file": "RPlayer-1.3.2-setup.exe",
+   "url": "https://sajjad-majdi.ource--ode.workers.dev/dl/RPlayer-1.3.2-setup.exe",
+   "news": {
+    "fa": [
+     "دکمه‌ها هنگام پخش موسیقی هم کنار می‌روند",
+     "صدا با چرخ موس روی دکمه‌ی نوار وظیفه تنظیم می‌شود",
+     "به‌روزرسانی‌ها امضای دیجیتال دارند"
+    ],
+    "en": [
+     "Controls also step aside for music",
+     "The wheel over the taskbar button sets the volume",
+     "Updates are signed"
+    ]
+   },
+   "note": {
+    "fa": "نصب اول حدود ۳۴ مگابایت موتور پخش هم دانلود می‌کند",
+    "en": "The first install also downloads the video engine of about 34 MB"
+   },
+   "icon": "icons/rvp.webp",
+   "colors": [
+    "#6F83EE",
+    "#F0A95B"
+   ],
+   "shots": [
+    {
+     "src": "shots/rvp-playlist.webp",
+     "w": 960,
+     "h": 540,
+     "alt": {
+      "fa": "پخش فیلم با فهرست پخش",
+      "en": "A film with the playlist open"
+     }
+    },
+    {
+     "src": "shots/rvp-subtitles.webp",
+     "w": 1280,
+     "h": 720,
+     "alt": {
+      "fa": "منوی صدا و زیرنویس",
+      "en": "Audio and subtitle menu"
+     }
+    },
+    {
+     "src": "shots/rvp-settings.webp",
+     "w": 1280,
+     "h": 720,
+     "alt": {
+      "fa": "تنظیمات و تم‌ها",
+      "en": "Settings and themes"
+     }
+    }
+   ],
+   "code": "https://github.com/Sajjad-Majdi/rust-video-player",
+   "twin": null,
+   "upgrade": true,
+   "github": "https://github.com/Sajjad-Majdi/rust-video-player/releases/download/v1.3.2/RPlayer-1.3.2-setup.exe"
+  },
+  {
+   "id": "squish-windows",
+   "platform": "windows",
+   "group": "media",
+   "name": {
+    "fa": "اسکوییش ویندوز",
+    "en": "Squish for Windows"
+   },
+   "line": {
+    "fa": "حجم عکس و ویدیو را روی کامپیوتر کم می‌کند",
+    "en": "Makes photos and videos smaller on the PC"
+   },
+   "about": {
+    "fa": [
+     "فایل را روی پنجره رها کنید تا فشرده‌سازی شروع شود",
+     "اندازه‌ی تصویر کم نمی‌شود و فایل اصلی دست نمی‌خورد",
+     "همه‌ی کار روی خود کامپیوتر انجام می‌شود"
+    ],
+    "en": [
+     "Drop files on the window and compression starts",
+     "The resolution stays the same and the original file is not touched",
+     "Everything happens on the PC itself"
+    ]
+   },
+   "words": [
+    "squish",
+    "compress",
+    "compressor",
+    "اسکویش",
+    "اسکوییش",
+    "فشرده ساز",
+    "کم کردن حجم",
+    "حجم عکس",
+    "حجم ویدیو",
+    "ویندوز"
+   ],
+   "needs": {
+    "fa": "ویندوز ۱۰ یا ۱۱ نسخه‌ی ۶۴ بیتی",
+    "en": "Windows 10 or 11, 64-bit"
+   },
+   "version": "1.1.0",
+   "date": "2026-10-07",
+   "bytes": 29752494,
+   "sha256": "66682c24e4e3760fae3bba4ee605aa9b13d201356fb65c9de2aa6f3cd80775a4",
+   "file": "Squish_1.1.0_x64-setup.exe",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/Squish_1.1.0_x64-setup.exe",
+   "news": {
+    "fa": [
+     "نصب‌کننده‌ی کامل با همه‌ی فایل‌های لازم"
+    ],
+    "en": [
+     "A complete setup with every needed file"
+    ]
+   },
+   "note": null,
+   "icon": "icons/squish-desktop.webp",
+   "colors": [
+    "#8C7BFF",
+    "#C59BFF"
+   ],
+   "shots": [
+    {
+     "src": "shots/squishd-1.webp",
+     "w": 844,
+     "h": 440,
+     "alt": {
+      "fa": "پنجره‌ی برنامه",
+      "en": "The app window"
+     }
+    }
+   ],
+   "code": "https://github.com/Sajjad-Majdi/Squish-Compressor",
+   "twin": "squish-android",
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/squish-desktop-v1.1.0/Squish_1.1.0_x64-setup.exe"
+  },
+  {
+   "id": "goya",
+   "platform": "windows",
+   "group": "voice",
+   "name": {
+    "fa": "گویا",
+    "en": "Goya"
+   },
+   "line": {
+    "fa": "تایپ صوتی فارسی در همه‌ی برنامه‌های ویندوز",
+    "en": "Persian voice typing in every Windows app"
+   },
+   "about": {
+    "fa": [
+     "کلید Win+F را بزنید و صحبت کنید تا متن در همان کادر نوشته شود",
+     "صدا روی خود کامپیوتر به متن تبدیل می‌شود و اینترنت لازم نیست",
+     "بعد از ۱۲ ثانیه سکوت خودش می‌ایستد"
+    ],
+    "en": [
+     "Press Win+F and speak and the text appears in the same box",
+     "Speech becomes text on the PC itself and no internet is needed",
+     "It stops by itself after 12 seconds of silence"
+    ]
+   },
+   "words": [
+    "goya",
+    "voice typing",
+    "dictation",
+    "speech",
+    "گویا",
+    "تایپ صوتی",
+    "تبدیل صدا به متن",
+    "گفتار",
+    "میکروفون",
+    "دیکته"
+   ],
+   "needs": {
+    "fa": "ویندوز ۱۰ یا ۱۱ نسخه‌ی ۶۴ بیتی",
+    "en": "Windows 10 or 11, 64-bit"
+   },
+   "version": "0.1.3",
+   "date": "2026-10-31",
+   "bytes": 104558845,
+   "sha256": "d8faf319e5d3327cf10c1cc4ed6a0d2a4b8090b20a1d4dbd719b42deb58740d3",
+   "file": "Goya-0.1.3-setup.exe",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/Goya-0.1.3-setup.exe",
+   "news": {
+    "fa": [
+     "بعد از روشن شدن ویندوز خودش اجرا می‌شود"
+    ],
+    "en": [
+     "Starts by itself with Windows"
+    ]
+   },
+   "note": {
+    "fa": "مدل گفتار داخل فایل نصب است و حجم آن به همین دلیل زیاد است",
+    "en": "The speech model is inside the setup and makes it large"
+   },
+   "icon": "icons/goya.webp",
+   "colors": [
+    "#35B8AC",
+    "#5BA8FF"
+   ],
+   "shots": [],
+   "code": null,
+   "twin": null,
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/goya-v0.1.3/Goya-0.1.3-setup.exe"
+  },
+  {
+   "id": "lumen-keep",
+   "platform": "android",
+   "group": "work",
+   "name": {
+    "fa": "لومن کیپ",
+    "en": "Lumen Keep"
+   },
+   "line": {
+    "fa": "اپ یادداشت و کارها که بدون اینترنت هم کار می‌کند",
+    "en": "Notes and tasks that also work without internet"
+   },
+   "about": {
+    "fa": [
+     "یادداشت‌ها روی خود گوشی می‌مانند",
+     "نسخه‌ی پشتیبان در گوگل‌درایو خودتان ذخیره می‌شود",
+     "می‌شود از یادداشت‌ها سؤال پرسید و جواب را با یادداشت منبع دید"
+    ],
+    "en": [
+     "Notes stay on the phone",
+     "A backup goes to your own Google Drive",
+     "You can ask your notes a question and see the answer with its source notes"
+    ]
+   },
+   "words": [
+    "lumen",
+    "note",
+    "notes",
+    "todo",
+    "tasks",
+    "لومن",
+    "لومن کیپ",
+    "یادداشت",
+    "نوت",
+    "کارها",
+    "دفترچه",
+    "یادآور"
+   ],
+   "needs": {
+    "fa": "اندروید ۸ یا بالاتر",
+    "en": "Android 8 or newer"
+   },
+   "version": "1.8.1",
+   "date": "2026-12-23",
+   "bytes": 2165126,
+   "sha256": "584c996cf73345e6e42b8c80d3f42a97d3122234d65e8f0bb76c082809468600",
+   "file": "LumenKeep-1.8.1.apk",
+   "url": "https://sajjad-majdi.ource--ode.workers.dev/dl/LumenKeep-1.8.1.apk",
+   "news": {
+    "fa": [
+     "پشتیبان‌گیری گوگل‌درایو درست شد",
+     "عنوان کارهای صوتی کوتاه‌تر و مرتب‌تر شد"
+    ],
+    "en": [
+     "Google Drive backup works again",
+     "Titles of voice tasks are shorter and tidier"
+    ]
+   },
+   "note": {
+    "fa": "یادداشت‌نویسی رایگان است و قابلیت‌های هوش مصنوعی اشتراک جدا دارند",
+    "en": "Notes are free and the AI features have their own subscription"
+   },
+   "icon": "icons/lumen.webp",
+   "colors": [
+    "#8F62F0",
+    "#F48FD2"
+   ],
+   "shots": [
+    {
+     "src": "shots/lumen-1.webp",
+     "w": 540,
+     "h": 1203,
+     "alt": {
+      "fa": "صفحه‌ی اصلی",
+      "en": "Home screen"
+     }
+    },
+    {
+     "src": "shots/lumen-2.webp",
+     "w": 540,
+     "h": 1203,
+     "alt": {
+      "fa": "پرسش از یادداشت‌ها",
+      "en": "Asking your notes"
+     }
+    },
+    {
+     "src": "shots/lumen-4.webp",
+     "w": 540,
+     "h": 1203,
+     "alt": {
+      "fa": "تم تیره",
+      "en": "Dark theme"
+     }
+    },
+    {
+     "src": "shots/lumen-3.webp",
+     "w": 540,
+     "h": 1203,
+     "alt": {
+      "fa": "ویرایش یک یادداشت",
+      "en": "Editing a note"
+     }
+    },
+    {
+     "src": "shots/lumen-5.webp",
+     "w": 540,
+     "h": 1203,
+     "alt": {
+      "fa": "پوشه‌ها",
+      "en": "Folders"
+     }
+    }
+   ],
+   "code": null,
+   "twin": null,
+   "upgrade": true,
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/lumen-keep-v1.8.1/LumenKeep-1.8.1.apk"
+  },
+  {
+   "id": "facet-files",
+   "platform": "android",
+   "group": "files",
+   "name": {
+    "fa": "فایل‌نما",
+    "en": "Facet Files"
+   },
+   "line": {
+    "fa": "فایل و گالری و موسیقی و ویدیو در یک اپ",
+    "en": "Files, gallery, music and video in one app"
+   },
+   "about": {
+    "fa": [
+     "جای چهار اپ گوشی را می‌گیرد",
+     "جستجو و سطل زباله بین هر چهار بخش مشترک است",
+     "زیرنویس فیلم را از اینترنت پیدا می‌کند",
+     "روی عکس می‌شود نقاشی کرد و متن نوشت"
+    ],
+    "en": [
+     "It takes the place of four apps",
+     "All four parts share one search and one trash",
+     "It finds the subtitles of a film online",
+     "It can draw and write on photos"
+    ]
+   },
+   "words": [
+    "facet",
+    "file manager",
+    "gallery",
+    "music",
+    "video",
+    "فایل نما",
+    "فایلنما",
+    "فست",
+    "گالری",
+    "مدیر فایل",
+    "موزیک",
+    "آهنگ",
+    "ویدیو",
+    "عکس",
+    "زیرنویس"
+   ],
+   "needs": {
+    "fa": "اندروید ۱۱ یا بالاتر و گوشی ۶۴ بیتی",
+    "en": "Android 11 or newer, 64-bit phone"
+   },
+   "version": "1.1",
+   "date": "2026-12-23",
+   "bytes": 4455720,
+   "sha256": "e8d5de38a5e361280197b756a272f5b668b01b3262e6cf193e8f26f56a5a502d",
+   "file": "Facet-Files-1.1.apk",
+   "url": "https://sajjad-majdi.ource--ode.workers.dev/dl/Facet-Files-1.1.apk",
+   "news": {
+    "fa": [
+     "فایل و گالری و موسیقی و ویدیو در یک اپ جمع شد",
+     "فیلم‌ها با صدای AC3 و DTS هم پخش می‌شوند"
+    ],
+    "en": [
+     "Files, gallery, music and video in one app",
+     "Films with AC3 and DTS sound play too"
+    ]
+   },
+   "note": null,
+   "icon": "icons/facet.webp",
+   "colors": [
+    "#E5A63E",
+    "#54C795"
+   ],
+   "shots": [
+    {
+     "src": "shots/facet-1.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "گالری",
+      "en": "Gallery"
+     }
+    },
+    {
+     "src": "shots/facet-2.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "ویدیو",
+      "en": "Video"
+     }
+    },
+    {
+     "src": "shots/facet-3.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "فایل‌ها",
+      "en": "Files"
+     }
+    },
+    {
+     "src": "shots/facet-4.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "پخش موسیقی",
+      "en": "Music player"
+     }
+    },
+    {
+     "src": "shots/facet-5.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "نقاشی روی عکس",
+      "en": "Drawing on a photo"
+     }
+    }
+   ],
+   "code": "https://github.com/Sajjad-Majdi/Facet-Files",
+   "twin": null,
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/facet-files-v1.1/Facet-Files-1.1.apk"
+  },
+  {
+   "id": "squish-android",
+   "platform": "android",
+   "group": "media",
+   "name": {
+    "fa": "اسکوییش اندروید",
+    "en": "Squish for Android"
+   },
+   "line": {
+    "fa": "حجم عکس و ویدیو را روی خود گوشی کم می‌کند",
+    "en": "Makes photos and videos smaller on the phone"
+   },
+   "about": {
+    "fa": [
+     "هیچ فایلی از گوشی بیرون نمی‌رود و اپ مجوز اینترنت ندارد",
+     "فایل اصلی دست نمی‌خورد",
+     "عکس یا ویدیو را قبل و بعد از فشرده‌سازی کنار هم نشان می‌دهد"
+    ],
+    "en": [
+     "No file leaves the phone and the app has no internet permission",
+     "The original file is not touched",
+     "It shows a photo or video before and after side by side"
+    ]
+   },
+   "words": [
+    "squish",
+    "compress",
+    "compressor",
+    "اسکویش",
+    "اسکوییش",
+    "فشرده ساز",
+    "کم کردن حجم",
+    "حجم عکس",
+    "حجم ویدیو",
+    "اندروید"
+   ],
+   "needs": {
+    "fa": "اندروید ۱۰ یا بالاتر",
+    "en": "Android 10 or newer"
+   },
+   "version": "1.0.4",
+   "date": "2026-10-18",
+   "bytes": 1148717,
+   "sha256": "7143289bdd187e64b4d47258abadd2239af907e71615ca11622691a9fa9b4eed",
+   "file": "Squish-1.0.4.apk",
+   "url": "https://sajjad-majdi.ource--ode.workers.dev/dl/Squish-1.0.4.apk",
+   "news": {
+    "fa": [
+     "گالری بعد از مرتب‌سازی از بالا شروع می‌شود",
+     "صفحه‌ی پایان در حالت افقی درست شد"
+    ],
+    "en": [
+     "The gallery starts at the top after sorting",
+     "The last screen is right in landscape"
+    ]
+   },
+   "note": null,
+   "icon": "icons/squish.webp",
+   "colors": [
+    "#4C97F2",
+    "#4CCFC0"
+   ],
+   "shots": [
+    {
+     "src": "shots/squish-1.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "انتخاب کیفیت",
+      "en": "Choosing the quality"
+     }
+    },
+    {
+     "src": "shots/squish-2.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "نتیجه",
+      "en": "Result"
+     }
+    },
+    {
+     "src": "shots/squish-3.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "در حال فشرده‌سازی",
+      "en": "Compressing"
+     }
+    },
+    {
+     "src": "shots/squish-4.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "تاریخچه با تم روشن",
+      "en": "History, light theme"
+     }
+    },
+    {
+     "src": "shots/squish-5.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "نتیجه با تم روشن",
+      "en": "Result, light theme"
+     }
+    }
+   ],
+   "code": "https://github.com/Sajjad-Majdi/Squish-Android",
+   "twin": "squish-windows",
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/squish-android-v1.0.4/Squish-1.0.4.apk"
+  },
+  {
+   "id": "hamyar",
+   "platform": "android",
+   "group": "voice",
+   "name": {
+    "fa": "همیار",
+    "en": "Hamyar"
+   },
+   "line": {
+    "fa": "دستیار صوتی فارسی که روی خود گوشی کار می‌کند",
+    "en": "A Persian voice assistant that runs on the phone"
+   },
+   "about": {
+    "fa": [
+     "با صدای شما تماس می‌گیرد و پیامک می‌فرستد و هشدار می‌گذارد",
+     "دستورها روی خود گوشی و بدون اینترنت اجرا می‌شوند"
+    ],
+    "en": [
+     "It calls, sends texts and sets alarms by voice",
+     "Commands run on the phone itself without internet"
+    ]
+   },
+   "words": [
+    "hamyar",
+    "assistant",
+    "voice",
+    "همیار",
+    "دستیار",
+    "دستیار صوتی",
+    "هم یار",
+    "سیری",
+    "الکسا"
+   ],
+   "needs": {
+    "fa": "اندروید ۱۰ یا بالاتر و گوشی ۶۴ بیتی",
+    "en": "Android 10 or newer, 64-bit phone"
+   },
+   "version": "1.1.1",
+   "date": "2026-11-25",
+   "bytes": 1919402,
+   "sha256": "1edb23b1e8cef4154bcdd664b22855961f756fc0e3cdebb8fc55b3e4605900be",
+   "file": "Hamyar-1.1.1.apk",
+   "url": "https://sajjad-majdi.ource--ode.workers.dev/dl/Hamyar-1.1.1.apk",
+   "news": {
+    "fa": [
+     "کنار نسخه‌ی قبلی همیار نصب می‌شود و تنظیمات آن را نمی‌آورد"
+    ],
+    "en": [
+     "Installs beside the older Hamyar and does not bring its settings"
+    ]
+   },
+   "note": null,
+   "icon": "icons/hamyar.svg",
+   "colors": [
+    "#7D70EE",
+    "#55C9BC"
+   ],
+   "shots": [
+    {
+     "src": "shots/hamyar-1.webp",
+     "w": 600,
+     "h": 1240,
+     "alt": {
+      "fa": "صفحه‌ی اصلی",
+      "en": "Home screen"
+     }
+    },
+    {
+     "src": "shots/hamyar-2.webp",
+     "w": 600,
+     "h": 1240,
+     "alt": {
+      "fa": "جواب آب‌وهوا",
+      "en": "Weather answer"
+     }
+    },
+    {
+     "src": "shots/hamyar-3.webp",
+     "w": 600,
+     "h": 1240,
+     "alt": {
+      "fa": "تماس با صدا",
+      "en": "Calling by voice"
+     }
+    },
+    {
+     "src": "shots/hamyar-4.webp",
+     "w": 600,
+     "h": 1240,
+     "alt": {
+      "fa": "دستیار روی صفحه‌ی گوشی",
+      "en": "The assistant over the home screen"
+     }
+    },
+    {
+     "src": "shots/hamyar-5.webp",
+     "w": 600,
+     "h": 1240,
+     "alt": {
+      "fa": "تنظیمات",
+      "en": "Settings"
+     }
+    }
+   ],
+   "code": null,
+   "twin": null,
+   "hidden": true,
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/hamyar-v1.1.1/Hamyar-1.1.1.apk"
+  },
+  {
+   "id": "phoneclaw",
+   "platform": "android",
+   "group": "voice",
+   "name": {
+    "fa": "فون‌کلاو",
+    "en": "PhoneClaw"
+   },
+   "line": {
+    "fa": "دستیار هوشمندی که کارهای گوشی را انجام می‌دهد",
+    "en": "A smart assistant that gets things done on the phone"
+   },
+   "about": {
+    "fa": [
+     "تماس و پیامک و یادآور و کارهای زمان‌بندی‌شده را خودش انجام می‌دهد",
+     "در وب جستجو می‌کند و منبع‌ها را نشان می‌دهد",
+     "با اجازه‌ی شما اپ‌های دیگر را هم کنترل می‌کند",
+     "محیط اپ انگلیسی است و جواب‌ها به زبان شما هستند"
+    ],
+    "en": [
+     "It handles calls, texts, reminders and scheduled errands itself",
+     "It searches the web and shows its sources",
+     "With your permission it also controls other apps",
+     "The interface is in English and answers come in your language"
+    ]
+   },
+   "words": [
+    "phoneclaw",
+    "phone claw",
+    "assistant",
+    "ai",
+    "فون کلاو",
+    "فونکلاو",
+    "دستیار",
+    "هوش مصنوعی",
+    "چت"
+   ],
+   "needs": {
+    "fa": "اندروید ۷ یا بالاتر",
+    "en": "Android 7 or newer"
+   },
+   "version": "1.0.4",
+   "date": "2026-10-31",
+   "bytes": 61158153,
+   "sha256": "01b6a85c9ceca6a3a9ba2b91a4fb0dec0ae5a0c51c4757377193a412545a3315",
+   "file": "PhoneClaw-1.0.4.apk",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/PhoneClaw-1.0.4.apk",
+   "news": {
+    "fa": [
+     "اولین نسخه‌ی عمومی"
+    ],
+    "en": [
+     "First public version"
+    ]
+   },
+   "note": {
+    "fa": "به کلید شخصی Gemini یا OpenRouter نیاز دارد و در ایران با VPN کار می‌کند",
+    "en": "It needs your own Gemini or OpenRouter key, and a VPN in Iran"
+   },
+   "icon": "icons/phoneclaw.webp",
+   "colors": [
+    "#E8604F",
+    "#F2A07A"
+   ],
+   "shots": [
+    {
+     "src": "shots/phoneclaw-1.webp",
+     "w": 585,
+     "h": 1300,
+     "alt": {
+      "fa": "صفحه‌ی گفتگو",
+      "en": "Chat screen"
+     }
+    },
+    {
+     "src": "shots/phoneclaw-2.webp",
+     "w": 585,
+     "h": 1300,
+     "alt": {
+      "fa": "انتخاب سرویس",
+      "en": "Choosing a provider"
+     }
+    },
+    {
+     "src": "shots/phoneclaw-3.webp",
+     "w": 585,
+     "h": 1300,
+     "alt": {
+      "fa": "دسترسی‌ها",
+      "en": "Permissions"
+     }
+    }
+   ],
+   "code": null,
+   "twin": null,
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/phoneclaw-v1.0.4/PhoneClaw-1.0.4.apk"
+  },
+  {
+   "id": "nevis",
+   "platform": "android",
+   "group": "voice",
+   "name": {
+    "fa": "نویس",
+    "en": "Nevis"
+   },
+   "line": {
+    "fa": "صدا را زنده یا از روی فایل به متن تبدیل می‌کند",
+    "en": "Turns speech into text live or from a file"
+   },
+   "about": {
+    "fa": [
+     "هنگام صحبت متن را هم‌زمان نشان می‌دهد",
+     "در حالت استودیو گوینده‌ها را از هم جدا می‌کند",
+     "متن‌های قبلی را روی گوشی نگه می‌دارد"
+    ],
+    "en": [
+     "It shows the text while you speak",
+     "Studio mode tells the speakers apart",
+     "It keeps earlier texts on the phone"
+    ]
+   },
+   "words": [
+    "nevis",
+    "speech to text",
+    "transcribe",
+    "نویس",
+    "تبدیل صدا به متن",
+    "ویس به متن",
+    "پیاده سازی صوت",
+    "رونویسی",
+    "ضبط"
+   ],
+   "needs": {
+    "fa": "اندروید ۷ یا بالاتر و گوشی ۶۴ بیتی",
+    "en": "Android 7 or newer, 64-bit phone"
+   },
+   "version": "1.0.0",
+   "date": "2026-10-31",
+   "bytes": 20030146,
+   "sha256": "72f142585a6f85b920c16c425ed31951ae78c118d9f7112d2b91dda10f8ff411",
+   "file": "Nevis-1.0.0-android-arm64-v8a.apk",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/Nevis-1.0.0-android-arm64-v8a.apk",
+   "news": {
+    "fa": [
+     "اولین نسخه‌ی عمومی"
+    ],
+    "en": [
+     "First public version"
+    ]
+   },
+   "note": {
+    "fa": "به کلید شخصی Gemini نیاز دارد و در ایران با VPN کار می‌کند",
+    "en": "It needs your own Gemini key, and a VPN in Iran"
+   },
+   "icon": "icons/nevis.webp",
+   "colors": [
+    "#6D66E8",
+    "#55C9BC"
+   ],
+   "shots": [
+    {
+     "src": "shots/nevis-1.webp",
+     "w": 585,
+     "h": 1187,
+     "alt": {
+      "fa": "ضبط زنده",
+      "en": "Live recording"
+     }
+    },
+    {
+     "src": "shots/nevis-2.webp",
+     "w": 585,
+     "h": 1181,
+     "alt": {
+      "fa": "کتابخانه‌ی متن‌ها",
+      "en": "Text library"
+     }
+    }
+   ],
+   "code": "https://github.com/Sajjad-Majdi/Nevis-Voice-Transcriber",
+   "twin": null,
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nevis-v1.0.0/Nevis-1.0.0-android-arm64-v8a.apk"
+  },
+  {
+   "id": "analyzer",
+   "platform": "android",
+   "group": "work",
+   "name": {
+    "fa": "آنالایزر",
+    "en": "Analyzer"
+   },
+   "line": {
+    "fa": "اپ پلتفرم معامله‌ی خودکار آنالایزر",
+    "en": "The app of the Analyzer automated trading platform"
+   },
+   "about": {
+    "fa": [
+     "سیگنال‌ها و ربات‌های معامله و کیف پول پلتفرم را روی گوشی می‌آورد",
+     "استراتژی تازه در همان اپ ساخته و روی داده‌ی گذشته آزمایش می‌شود"
+    ],
+    "en": [
+     "It brings the signals, trading bots and wallet of the platform to the phone",
+     "New strategies are built in the app and tested on past data"
+    ]
+   },
+   "words": [
+    "analyzer",
+    "trading",
+    "crypto",
+    "bot",
+    "آنالایزر",
+    "انالایزر",
+    "ترید",
+    "معامله",
+    "رمزارز",
+    "ربات",
+    "بورس",
+    "سیگنال"
+   ],
+   "needs": {
+    "fa": "اندروید ۷ یا بالاتر",
+    "en": "Android 7 or newer"
+   },
+   "version": "1.0.0",
+   "date": "2026-10-31",
+   "bytes": 63344519,
+   "sha256": "07ec3e03883f5f929766f643f0f87216b29a7866956a85e7360011a945bf19f6",
+   "file": "Analyzer-1.0.0.apk",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/Analyzer-1.0.0.apk",
+   "news": {
+    "fa": [
+     "اولین نسخه‌ی عمومی"
+    ],
+    "en": [
+     "First public version"
+    ]
+   },
+   "note": {
+    "fa": "به حساب پلتفرم آنالایزر نیاز دارد و معامله‌ی خودکار می‌تواند به ضرر برسد",
+    "en": "It needs an account on the Analyzer platform and automated trading can lose money"
+   },
+   "icon": "icons/analyzer.webp",
+   "colors": [
+    "#2FA866",
+    "#55C9BC"
+   ],
+   "shots": [
+    {
+     "src": "shots/analyzer-2.webp",
+     "w": 630,
+     "h": 1280,
+     "alt": {
+      "fa": "ربات‌های معامله",
+      "en": "Trading bots"
+     }
+    },
+    {
+     "src": "shots/analyzer-4.webp",
+     "w": 670,
+     "h": 1280,
+     "alt": {
+      "fa": "ساخت استراتژی",
+      "en": "Building a strategy"
+     }
+    }
+   ],
+   "code": null,
+   "twin": null,
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/analyzer-v1.0.0/Analyzer-1.0.0.apk"
+  }
+ ]
+}

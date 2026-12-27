@@ -1,0 +1,6 @@
+{
+  "name": "sajjad-store",
+  "main": "worker/worker.js",
+  "compatibility_date": "2026-09-01",
+  "assets": { "directory": "./site", "binding": "ASSETS", "run_worker_first": ["/get/*"], "not_found_handling": "404-page" }
+}
