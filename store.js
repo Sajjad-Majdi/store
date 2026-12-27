@@ -43,8 +43,8 @@ function stickers() {
     const r = rates[c.dataset.id], s = $(".sticker", c), on = good(r), was = s.hidden;
     if (on) { $("b", s).textContent = mean(r); $(".rated", c).textContent = fill("rated", mean(r)); }
     s.hidden = !on;
-    const n = loads(c.dataset.id), l = $(".loads", c), hid = l.hidden;
-    if (n) { $("b", l).textContent = short(n); $(".sr", l).textContent = loaded(n); }
+    const n = loads(c.dataset.id), l = $(".loads", c) || D.createElement("i"), hid = l.hidden;    // a page from the browser's memory can be older than this script
+    if (n && l.className) { $("b", l).textContent = short(n); $(".sr", l).textContent = loaded(n); }
     l.hidden = !n;
     if (n && hid) move(l, [{opacity: 0, transform: "translateY(5px)"}, {opacity: 1, transform: "none"}], 320);
     if (on && was) move(s, [{transform: "scale(0) rotate(-60deg)"}, {transform: "none"}], 420);
