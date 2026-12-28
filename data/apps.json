@@ -689,6 +689,7 @@
    ],
    "code": "https://github.com/Sajjad-Majdi/Squish-Compressor",
    "twin": "squish-android",
+   "hidden": true,
    "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/squish-desktop-v1.1.0/Squish_1.1.0_x64-setup.exe"
   },
   {
@@ -757,6 +758,7 @@
    "shots": [],
    "code": null,
    "twin": null,
+   "hidden": true,
    "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/goya-v0.1.3/Goya-0.1.3-setup.exe"
   },
   {
@@ -1573,6 +1575,7 @@
    ],
    "code": null,
    "twin": null,
+   "hidden": true,
    "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/phoneclaw-v1.0.4/PhoneClaw-1.0.4.apk"
   },
   {
@@ -1659,6 +1662,7 @@
    ],
    "code": "https://github.com/Sajjad-Majdi/Nevis-Voice-Transcriber",
    "twin": null,
+   "hidden": true,
    "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nevis-v1.0.0/Nevis-1.0.0-android-arm64-v8a.apk"
   },
   {
@@ -1746,6 +1750,7 @@
    ],
    "code": null,
    "twin": null,
+   "hidden": true,
    "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/analyzer-v1.0.0/Analyzer-1.0.0.apk"
   }
  ]
