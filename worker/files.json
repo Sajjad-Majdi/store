@@ -25,16 +25,6 @@
    "bytes": 5636636,
    "sha256": "0c6f26cc0d1d675f429bcc6f3690dbce772c19b7ef72c7a593f5a64a73ae9b72"
   },
-  "PhoneClaw-1.0.4.apk": {
-   "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/phoneclaw-v1.0.4/PhoneClaw-1.0.4.apk",
-   "bytes": 61158153,
-   "sha256": "01b6a85c9ceca6a3a9ba2b91a4fb0dec0ae5a0c51c4757377193a412545a3315"
-  },
-  "Nevis-1.0.0-android-arm64-v8a.apk": {
-   "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nevis-v1.0.0/Nevis-1.0.0-android-arm64-v8a.apk",
-   "bytes": 20030146,
-   "sha256": "72f142585a6f85b920c16c425ed31951ae78c118d9f7112d2b91dda10f8ff411"
-  },
   "Analyzer-1.0.0.apk": {
    "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/analyzer-v1.0.0/Analyzer-1.0.0.apk",
    "bytes": 63344519,
@@ -71,8 +61,6 @@
   "facet-files-#.apk": "facet-files",
   "squish-#.apk": "squish-android",
   "hamyar-#.apk": "hamyar",
-  "phoneclaw-#.apk": "phoneclaw",
-  "nevis-#-android-arm64-v8a.apk": "nevis",
   "analyzer-#.apk": "analyzer"
  },
  "alias": {
