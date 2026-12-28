@@ -273,18 +273,18 @@
    "id": "facet-files",
    "platform": "android",
    "name": "Facet Files",
-   "version": "1.1",
-   "date": "2026-12-23",
-   "bytes": 4455720,
-   "sha256": "e8d5de38a5e361280197b756a272f5b668b01b3262e6cf193e8f26f56a5a502d",
+   "version": "1.2",
+   "date": "2026-12-28",
+   "bytes": 5636636,
+   "sha256": "0c6f26cc0d1d675f429bcc6f3690dbce772c19b7ef72c7a593f5a64a73ae9b72",
    "news": {
     "fa": [
-     "فایل و گالری و موسیقی و ویدیو در یک اپ جمع شد",
-     "فیلم‌ها با صدای AC3 و DTS هم پخش می‌شوند"
+     "با نوشتن «گربه» عکس و ویدیوی گربه از روی خود تصویر پیدا می‌شود",
+     "ویرایش ویدیو و جستجو با صدا اضافه شد"
     ],
     "en": [
-     "Files, gallery, music and video in one app",
-     "Films with AC3 and DTS sound play too"
+     "Type cat and it finds cat photos and videos by what is in the picture",
+     "New video editor and spoken search"
     ]
    },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/facet-files",
