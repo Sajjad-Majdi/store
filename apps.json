@@ -236,17 +236,19 @@
    "platform": "android",
    "name": "Facet Files",
    "version": "1.2",
-   "date": "2026-12-28",
-   "bytes": 5636636,
-   "sha256": "0c6f26cc0d1d675f429bcc6f3690dbce772c19b7ef72c7a593f5a64a73ae9b72",
+   "date": "2026-12-29",
+   "bytes": 5653020,
+   "sha256": "910a4792a9858757a3af4ec86817bcda03c05e8a8cea6642299b7a0cafc9e2da",
    "news": {
     "fa": [
      "با نوشتن «گربه» عکس و ویدیوی گربه از روی خود تصویر پیدا می‌شود",
-     "ویرایش ویدیو و جستجو با صدا اضافه شد"
+     "ویرایش ویدیو و جستجو با صدا اضافه شد",
+     "نوار بالای ویدیوپلیر چپ‌به‌راست و هم‌زمانی خودکار زیرنویس بسیار سریع‌تر شد"
     ],
     "en": [
      "Type cat and it finds cat photos and videos by what is in the picture",
-     "New video editor and spoken search"
+     "New video editor and spoken search",
+     "Left-to-right video player top bar and much faster automatic subtitle sync"
     ]
    },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/facet-files",
