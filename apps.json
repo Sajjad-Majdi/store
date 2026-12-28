@@ -148,44 +148,6 @@
    "page": "https://sajjad-majdi.github.io/store/rplayer/"
   },
   {
-   "id": "squish-windows",
-   "platform": "windows",
-   "name": "Squish for Windows",
-   "version": "1.1.0",
-   "date": "2026-10-07",
-   "bytes": 29752494,
-   "sha256": "66682c24e4e3760fae3bba4ee605aa9b13d201356fb65c9de2aa6f3cd80775a4",
-   "news": {
-    "fa": [
-     "نصب‌کننده‌ی کامل با همه‌ی فایل‌های لازم"
-    ],
-    "en": [
-     "A complete setup with every needed file"
-    ]
-   },
-   "get": "https://sajjad-store.ource--ode.workers.dev/get/squish-windows",
-   "page": "https://sajjad-majdi.github.io/store/squish-windows/"
-  },
-  {
-   "id": "goya",
-   "platform": "windows",
-   "name": "Goya",
-   "version": "0.1.3",
-   "date": "2026-10-31",
-   "bytes": 104558845,
-   "sha256": "d8faf319e5d3327cf10c1cc4ed6a0d2a4b8090b20a1d4dbd719b42deb58740d3",
-   "news": {
-    "fa": [
-     "بعد از روشن شدن ویندوز خودش اجرا می‌شود"
-    ],
-    "en": [
-     "Starts by itself with Windows"
-    ]
-   },
-   "get": "https://sajjad-store.ource--ode.workers.dev/get/goya",
-   "page": "https://sajjad-majdi.github.io/store/goya/"
-  },
-  {
    "id": "lumen-keep",
    "platform": "android",
    "name": "Lumen Keep",
@@ -310,63 +272,6 @@
    },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/squish-android",
    "page": "https://sajjad-majdi.github.io/store/squish-android/"
-  },
-  {
-   "id": "phoneclaw",
-   "platform": "android",
-   "name": "PhoneClaw",
-   "version": "1.0.4",
-   "date": "2026-10-31",
-   "bytes": 61158153,
-   "sha256": "01b6a85c9ceca6a3a9ba2b91a4fb0dec0ae5a0c51c4757377193a412545a3315",
-   "news": {
-    "fa": [
-     "اولین نسخه‌ی عمومی"
-    ],
-    "en": [
-     "First public version"
-    ]
-   },
-   "get": "https://sajjad-store.ource--ode.workers.dev/get/phoneclaw",
-   "page": "https://sajjad-majdi.github.io/store/phoneclaw/"
-  },
-  {
-   "id": "nevis",
-   "platform": "android",
-   "name": "Nevis",
-   "version": "1.0.0",
-   "date": "2026-10-31",
-   "bytes": 20030146,
-   "sha256": "72f142585a6f85b920c16c425ed31951ae78c118d9f7112d2b91dda10f8ff411",
-   "news": {
-    "fa": [
-     "اولین نسخه‌ی عمومی"
-    ],
-    "en": [
-     "First public version"
-    ]
-   },
-   "get": "https://sajjad-store.ource--ode.workers.dev/get/nevis",
-   "page": "https://sajjad-majdi.github.io/store/nevis/"
-  },
-  {
-   "id": "analyzer",
-   "platform": "android",
-   "name": "Analyzer",
-   "version": "1.0.0",
-   "date": "2026-10-31",
-   "bytes": 63344519,
-   "sha256": "07ec3e03883f5f929766f643f0f87216b29a7866956a85e7360011a945bf19f6",
-   "news": {
-    "fa": [
-     "اولین نسخه‌ی عمومی"
-    ],
-    "en": [
-     "First public version"
-    ]
-   },
-   "get": "https://sajjad-store.ource--ode.workers.dev/get/analyzer",
-   "page": "https://sajjad-majdi.github.io/store/analyzer/"
   }
  ]
 }
