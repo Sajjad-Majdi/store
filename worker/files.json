@@ -29,6 +29,16 @@
    "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/analyzer-v1.0.0/Analyzer-1.0.0.apk",
    "bytes": 63344519,
    "sha256": "07ec3e03883f5f929766f643f0f87216b29a7866956a85e7360011a945bf19f6"
+  },
+  "Blink-1.0.0.apk": {
+   "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/blink-v1.0.0/Blink-1.0.0.apk",
+   "bytes": 537182,
+   "sha256": "eb23ff6b898871293252f559a4363655c76e45e682806d60e01a1a6c48365157"
+  },
+  "Nevis-1.0.0.apk": {
+   "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nevis-v1.0.0/Nevis-1.0.0.apk",
+   "bytes": 549525,
+   "sha256": "c7a3e5cbe1bc468e7ee1180f4d7e7a4283a7e85b6f13fdf8cc5b0621fd532b51"
   }
  },
  "newest": {
@@ -43,7 +53,9 @@
   "nimkat": "https://sajjad-store.ource--ode.workers.dev/get/Better-Adobe-Connect-1.9.1.apk",
   "better-adobe-connect-chrome": "https://sajjad-store.ource--ode.workers.dev/get/Better-Adobe-Connect-Chrome-1.9.1.zip",
   "facet-files": "https://sajjad-store.ource--ode.workers.dev/get/Facet-Files-1.2.apk",
-  "squish-android": "https://sajjad-majdi.ource--ode.workers.dev/dl/Squish-1.0.4.apk"
+  "squish-android": "https://sajjad-majdi.ource--ode.workers.dev/dl/Squish-1.0.4.apk",
+  "blink": "https://sajjad-store.ource--ode.workers.dev/get/Blink-1.0.0.apk",
+  "nevis": "https://sajjad-store.ource--ode.workers.dev/get/Nevis-1.0.0.apk"
  },
  "names": {
   "rusttaskbar-#-setup.exe": "rust-taskbar",
@@ -61,7 +73,9 @@
   "facet-files-#.apk": "facet-files",
   "squish-#.apk": "squish-android",
   "hamyar-#.apk": "hamyar",
-  "analyzer-#.apk": "analyzer"
+  "analyzer-#.apk": "analyzer",
+  "blink-#.apk": "blink",
+  "nevis-#.apk": "nevis"
  },
  "alias": {
   "nimkat": "better-adobe-connect"

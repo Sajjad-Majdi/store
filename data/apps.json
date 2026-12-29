@@ -1569,6 +1569,227 @@
    "twin": null,
    "hidden": true,
    "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/analyzer-v1.0.0/Analyzer-1.0.0.apk"
+  },
+  {
+   "id": "blink",
+   "platform": "android",
+   "group": "media",
+   "name": {
+    "fa": "دوربین Blink",
+    "en": "Blink Camera"
+   },
+   "line": {
+    "fa": "دوربین کوچک و سریع با اسکنر سند",
+    "en": "A small, quick camera with a document scanner"
+   },
+   "about": {
+    "fa": [
+     "همان لحظه که دکمه را می‌زنی عکس گرفته می‌شود",
+     "حالت شب چند عکس پشت هم را یکی می‌کند",
+     "لبه‌های برگه را خودش پیدا می‌کند و چند صفحه را یک PDF می‌سازد",
+     "ویدیو با مکث و ادامه می‌گیرد",
+     "لنز واید و زوم و تایمر دارد"
+    ],
+    "en": [
+     "The photo is the moment you press the button",
+     "Night mode merges several frames into one",
+     "It finds the edges of a page and makes one PDF of many pages",
+     "Video with pause and resume",
+     "Ultrawide lens, zoom and timer"
+    ]
+   },
+   "words": [
+    "blink",
+    "camera",
+    "scanner",
+    "pdf",
+    "بلینک",
+    "دوربین",
+    "اسکنر",
+    "اسکن",
+    "عکس",
+    "فیلم",
+    "سند"
+   ],
+   "needs": {
+    "fa": "اندروید ۱۰ یا بالاتر و گوشی ۶۴ بیتی",
+    "en": "Android 10 or newer, 64-bit phone"
+   },
+   "version": "1.0.0",
+   "date": "2026-12-29",
+   "bytes": 537182,
+   "sha256": "eb23ff6b898871293252f559a4363655c76e45e682806d60e01a1a6c48365157",
+   "file": "Blink-1.0.0.apk",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/Blink-1.0.0.apk",
+   "news": {
+    "fa": [
+     "نسخه نخست"
+    ],
+    "en": [
+     "First version"
+    ]
+   },
+   "note": null,
+   "icon": "icons/blink.webp",
+   "colors": [
+    "#F2A65A",
+    "#1D4A3E"
+   ],
+   "shots": [
+    {
+     "src": "shots/blink-1.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "دوربین",
+      "en": "Camera"
+     }
+    },
+    {
+     "src": "shots/blink-2.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "حالت شب",
+      "en": "Night mode"
+     }
+    },
+    {
+     "src": "shots/blink-3.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "ویدیو",
+      "en": "Video"
+     }
+    },
+    {
+     "src": "shots/blink-4.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "اسکن سند",
+      "en": "Document scan"
+     }
+    },
+    {
+     "src": "shots/blink-5.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "صفحه‌ها",
+      "en": "Pages"
+     }
+    }
+   ],
+   "code": "https://github.com/Sajjad-Majdi/Blink",
+   "twin": null,
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/blink-v1.0.0/Blink-1.0.0.apk"
+  },
+  {
+   "id": "nevis",
+   "platform": "android",
+   "group": "voice",
+   "name": {
+    "fa": "نویس",
+    "en": "Nevis"
+   },
+   "line": {
+    "fa": "تایپ صوتی فارسی بدون اینترنت در همه برنامه‌ها",
+    "en": "Offline Persian voice typing in every app"
+   },
+   "about": {
+    "fa": [
+     "با دکمه کنار صفحه حرف می‌زنی و همان‌جا نوشته می‌شود",
+     "پس از دانلود مدل ۳۸ مگابایتی به اینترنت نیاز ندارد",
+     "صدا از گوشی بیرون نمی‌رود و ذخیره نمی‌شود",
+     "نقطه و ویرگول را خودش می‌گذارد",
+     "برای نوشتن در برنامه‌های دیگر اجازه دسترس‌پذیری می‌خواهد"
+    ],
+    "en": [
+     "Tap the button at the edge, speak, and it writes where you type",
+     "No internet needed after a 38 MB model is downloaded once",
+     "Your voice stays on the phone and is not stored",
+     "It adds the punctuation",
+     "It needs the accessibility permission to write into other apps"
+    ]
+   },
+   "words": [
+    "nevis",
+    "voice typing",
+    "dictation",
+    "speech to text",
+    "نویس",
+    "تایپ صوتی",
+    "گفتار به متن",
+    "ویس",
+    "صدا"
+   ],
+   "needs": {
+    "fa": "اندروید ۱۰ یا بالاتر و گوشی ۶۴ بیتی",
+    "en": "Android 10 or newer, 64-bit phone"
+   },
+   "version": "1.0.0",
+   "date": "2026-12-29",
+   "bytes": 549525,
+   "sha256": "c7a3e5cbe1bc468e7ee1180f4d7e7a4283a7e85b6f13fdf8cc5b0621fd532b51",
+   "file": "Nevis-1.0.0.apk",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/Nevis-1.0.0.apk",
+   "news": {
+    "fa": [
+     "نسخه نخست"
+    ],
+    "en": [
+     "First version"
+    ]
+   },
+   "note": null,
+   "icon": "icons/nevis.webp",
+   "colors": [
+    "#2F56D0",
+    "#F28A3C"
+   ],
+   "shots": [
+    {
+     "src": "shots/nevis-1.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "نوشتن با صدا",
+      "en": "Typing by voice"
+     }
+    },
+    {
+     "src": "shots/nevis-2.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "در حال شنیدن",
+      "en": "Listening"
+     }
+    },
+    {
+     "src": "shots/nevis-3.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "تنظیمات",
+      "en": "Settings"
+     }
+    },
+    {
+     "src": "shots/nevis-4.webp",
+     "w": 540,
+     "h": 1200,
+     "alt": {
+      "fa": "راه‌اندازی",
+      "en": "Setup"
+     }
+    }
+   ],
+   "code": "https://github.com/Sajjad-Majdi/Nevis",
+   "twin": null,
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nevis-v1.0.0/Nevis-1.0.0.apk"
   }
  ]
 }
