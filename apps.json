@@ -274,6 +274,44 @@
    },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/squish-android",
    "page": "https://sajjad-majdi.github.io/store/squish-android/"
+  },
+  {
+   "id": "blink",
+   "platform": "android",
+   "name": "Blink Camera",
+   "version": "1.0.0",
+   "date": "2026-12-29",
+   "bytes": 537182,
+   "sha256": "eb23ff6b898871293252f559a4363655c76e45e682806d60e01a1a6c48365157",
+   "news": {
+    "fa": [
+     "نسخه نخست"
+    ],
+    "en": [
+     "First version"
+    ]
+   },
+   "get": "https://sajjad-store.ource--ode.workers.dev/get/blink",
+   "page": "https://sajjad-majdi.github.io/store/blink/"
+  },
+  {
+   "id": "nevis",
+   "platform": "android",
+   "name": "Nevis",
+   "version": "1.0.0",
+   "date": "2026-12-29",
+   "bytes": 549525,
+   "sha256": "c7a3e5cbe1bc468e7ee1180f4d7e7a4283a7e85b6f13fdf8cc5b0621fd532b51",
+   "news": {
+    "fa": [
+     "نسخه نخست"
+    ],
+    "en": [
+     "First version"
+    ]
+   },
+   "get": "https://sajjad-store.ource--ode.workers.dev/get/nevis",
+   "page": "https://sajjad-majdi.github.io/store/nevis/"
   }
  ]
 }
