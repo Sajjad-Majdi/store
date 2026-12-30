@@ -25,6 +25,11 @@
    "bytes": 5653020,
    "sha256": "910a4792a9858757a3af4ec86817bcda03c05e8a8cea6642299b7a0cafc9e2da"
   },
+  "Hamyar-1.1.2.apk": {
+   "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/hamyar-v1.1.2/Hamyar-1.1.2.apk",
+   "bytes": 2387145,
+   "sha256": "6e1d5d922e7d4d312abe34679651c2c16639d9ad4676ab6199c562a2bf2f78f8"
+  },
   "Analyzer-1.0.0.apk": {
    "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/analyzer-v1.0.0/Analyzer-1.0.0.apk",
    "bytes": 63344519,
@@ -54,6 +59,7 @@
   "better-adobe-connect-chrome": "https://sajjad-store.ource--ode.workers.dev/get/Better-Adobe-Connect-Chrome-1.9.1.zip",
   "facet-files": "https://sajjad-store.ource--ode.workers.dev/get/Facet-Files-1.2.apk",
   "squish-android": "https://sajjad-majdi.ource--ode.workers.dev/dl/Squish-1.0.4.apk",
+  "hamyar": "https://sajjad-store.ource--ode.workers.dev/get/Hamyar-1.1.2.apk",
   "blink": "https://sajjad-store.ource--ode.workers.dev/get/Blink-1.0.0.apk",
   "nevis": "https://sajjad-store.ource--ode.workers.dev/get/Nevis-1.0.0.apk"
  },

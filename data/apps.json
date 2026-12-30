@@ -1410,18 +1410,22 @@
     "fa": "اندروید ۱۰ یا بالاتر و گوشی ۶۴ بیتی",
     "en": "Android 10 or newer, 64-bit phone"
    },
-   "version": "1.1.1",
-   "date": "2026-11-25",
-   "bytes": 1919402,
-   "sha256": "1edb23b1e8cef4154bcdd664b22855961f756fc0e3cdebb8fc55b3e4605900be",
-   "file": "Hamyar-1.1.1.apk",
-   "url": "https://sajjad-majdi.ource--ode.workers.dev/dl/Hamyar-1.1.1.apk",
+   "version": "1.1.2",
+   "date": "2026-12-30",
+   "bytes": 2387145,
+   "sha256": "6e1d5d922e7d4d312abe34679651c2c16639d9ad4676ab6199c562a2bf2f78f8",
+   "file": "Hamyar-1.1.2.apk",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/Hamyar-1.1.2.apk",
    "news": {
     "fa": [
-     "کنار نسخه‌ی قبلی همیار نصب می‌شود و تنظیمات آن را نمی‌آورد"
+     "مدل تشخیص گفتار تازه",
+     "دانلود مدل‌ها در نصب تازه دوباره کار می‌کند",
+     "روی نسخه‌ی قبل نصب می‌شود و تنظیمات می‌ماند"
     ],
     "en": [
-     "Installs beside the older Hamyar and does not bring its settings"
+     "New speech recognition model",
+     "Model downloads work again on a fresh install",
+     "Installs over the last version and keeps the settings"
     ]
    },
    "note": null,
@@ -1477,10 +1481,9 @@
      }
     }
    ],
-   "code": null,
+   "code": "https://github.com/Sajjad-Majdi/Hamyar",
    "twin": null,
-   "hidden": true,
-   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/hamyar-v1.1.1/Hamyar-1.1.1.apk"
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/hamyar-v1.1.2/Hamyar-1.1.2.apk"
   },
   {
    "id": "analyzer",
