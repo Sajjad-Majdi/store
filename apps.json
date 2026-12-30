@@ -276,6 +276,29 @@
    "page": "https://sajjad-majdi.github.io/store/squish-android/"
   },
   {
+   "id": "hamyar",
+   "platform": "android",
+   "name": "Hamyar",
+   "version": "1.1.2",
+   "date": "2026-12-30",
+   "bytes": 2387145,
+   "sha256": "6e1d5d922e7d4d312abe34679651c2c16639d9ad4676ab6199c562a2bf2f78f8",
+   "news": {
+    "fa": [
+     "مدل تشخیص گفتار تازه",
+     "دانلود مدل‌ها در نصب تازه دوباره کار می‌کند",
+     "روی نسخه‌ی قبل نصب می‌شود و تنظیمات می‌ماند"
+    ],
+    "en": [
+     "New speech recognition model",
+     "Model downloads work again on a fresh install",
+     "Installs over the last version and keeps the settings"
+    ]
+   },
+   "get": "https://sajjad-store.ource--ode.workers.dev/get/hamyar",
+   "page": "https://sajjad-majdi.github.io/store/hamyar/"
+  },
+  {
    "id": "blink",
    "platform": "android",
    "name": "Blink Camera",
