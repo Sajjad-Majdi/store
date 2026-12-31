@@ -321,16 +321,22 @@
    "id": "nevis",
    "platform": "android",
    "name": "Nevis",
-   "version": "1.0.0",
-   "date": "2026-12-30",
-   "bytes": 541333,
-   "sha256": "74e0319f639926f9489e406e8b74f6dfd07b69c3f0baab6a583613e4190bdd02",
+   "version": "1.1",
+   "date": "2026-12-31",
+   "bytes": 578253,
+   "sha256": "226cedcfad914cb9ea6ba198ff34c7e9d3cbff547bc7688f438c3cd190005aa0",
    "news": {
     "fa": [
-     "نسخه نخست"
+     "بیش از ۷۰ زبان گفتار",
+     "محیط برنامه به فارسی و انگلیسی",
+     "راه دانلود بیشتر برای مدل فارسی",
+     "رفع ایراد هنگام تماس و چرخش صفحه و خانه‌های رمز"
     ],
     "en": [
-     "First version"
+     "More than 70 speech languages",
+     "Interface in English and Persian",
+     "One more download source for the Persian model",
+     "Fixes for calls, rotation and password fields"
     ]
    },
    "get": "https://sajjad-store.ource--ode.workers.dev/get/nevis",
