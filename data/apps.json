@@ -1698,22 +1698,22 @@
     "en": "Nevis"
    },
    "line": {
-    "fa": "تایپ صوتی فارسی بدون اینترنت در همه برنامه‌ها",
-    "en": "Offline Persian voice typing in every app"
+    "fa": "تایپ صوتی بدون اینترنت در همه برنامه‌ها",
+    "en": "Offline voice typing in every app"
    },
    "about": {
     "fa": [
      "با دکمه کنار صفحه حرف می‌زنی و همان‌جا نوشته می‌شود",
-     "پس از دانلود مدل ۳۸ مگابایتی به اینترنت نیاز ندارد",
+     "بیش از ۷۰ زبان دارد و مدل هر زبان ۳۱ تا ۴۲ مگابایت است",
      "صدا از گوشی بیرون نمی‌رود و ذخیره نمی‌شود",
-     "نقطه و ویرگول را خودش می‌گذارد",
+     "پس از دانلود مدل به اینترنت نیاز ندارد و نقطه و ویرگول را خودش می‌گذارد",
      "برای نوشتن در برنامه‌های دیگر اجازه دسترس‌پذیری می‌خواهد"
     ],
     "en": [
      "Tap the button at the edge, speak, and it writes where you type",
-     "No internet needed after a 38 MB model is downloaded once",
+     "More than 70 languages, a model of 31 to 42 MB for each",
      "Your voice stays on the phone and is not stored",
-     "It adds the punctuation",
+     "Works offline after the model is downloaded and adds the punctuation",
      "It needs the accessibility permission to write into other apps"
     ]
    },
@@ -1732,18 +1732,24 @@
     "fa": "اندروید ۱۰ یا بالاتر و گوشی ۶۴ بیتی",
     "en": "Android 10 or newer, 64-bit phone"
    },
-   "version": "1.0.0",
-   "date": "2026-12-30",
-   "bytes": 541333,
-   "sha256": "74e0319f639926f9489e406e8b74f6dfd07b69c3f0baab6a583613e4190bdd02",
-   "file": "Nevis-1.0.0.apk",
-   "url": "https://sajjad-store.ource--ode.workers.dev/get/Nevis-1.0.0.apk",
+   "version": "1.1",
+   "date": "2026-12-31",
+   "bytes": 578253,
+   "sha256": "226cedcfad914cb9ea6ba198ff34c7e9d3cbff547bc7688f438c3cd190005aa0",
+   "file": "Nevis-1.1.apk",
+   "url": "https://sajjad-store.ource--ode.workers.dev/get/Nevis-1.1.apk",
    "news": {
     "fa": [
-     "نسخه نخست"
+     "بیش از ۷۰ زبان گفتار",
+     "محیط برنامه به فارسی و انگلیسی",
+     "راه دانلود بیشتر برای مدل فارسی",
+     "رفع ایراد هنگام تماس و چرخش صفحه و خانه‌های رمز"
     ],
     "en": [
-     "First version"
+     "More than 70 speech languages",
+     "Interface in English and Persian",
+     "One more download source for the Persian model",
+     "Fixes for calls, rotation and password fields"
     ]
    },
    "note": null,
@@ -1792,7 +1798,8 @@
    ],
    "code": "https://github.com/Sajjad-Majdi/Nevis",
    "twin": null,
-   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nevis-v1.0.0/Nevis-1.0.0.apk"
+   "github": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nevis-v1.1/Nevis-1.1.apk",
+   "upgrade": true
   }
  ]
 }

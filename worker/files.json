@@ -40,10 +40,10 @@
    "bytes": 537182,
    "sha256": "eb23ff6b898871293252f559a4363655c76e45e682806d60e01a1a6c48365157"
   },
-  "Nevis-1.0.0.apk": {
-   "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nevis-v1.0.0/Nevis-1.0.0.apk",
-   "bytes": 541333,
-   "sha256": "74e0319f639926f9489e406e8b74f6dfd07b69c3f0baab6a583613e4190bdd02"
+  "Nevis-1.1.apk": {
+   "from": "https://github.com/Sajjad-Majdi/Sajjad-Apps/releases/download/nevis-v1.1/Nevis-1.1.apk",
+   "bytes": 578253,
+   "sha256": "226cedcfad914cb9ea6ba198ff34c7e9d3cbff547bc7688f438c3cd190005aa0"
   }
  },
  "newest": {
@@ -61,7 +61,7 @@
   "squish-android": "https://sajjad-majdi.ource--ode.workers.dev/dl/Squish-1.0.4.apk",
   "hamyar": "https://sajjad-store.ource--ode.workers.dev/get/Hamyar-1.1.2.apk",
   "blink": "https://sajjad-store.ource--ode.workers.dev/get/Blink-1.0.0.apk",
-  "nevis": "https://sajjad-store.ource--ode.workers.dev/get/Nevis-1.0.0.apk"
+  "nevis": "https://sajjad-store.ource--ode.workers.dev/get/Nevis-1.1.apk"
  },
  "names": {
   "rusttaskbar-#-setup.exe": "rust-taskbar",
